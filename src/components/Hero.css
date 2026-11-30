@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap');
-
 /* All rules are scoped under .aset-hero, so nothing leaks into (or collides with) the rest of your site. */
 .aset-hero {
   --forest: #171D19;
@@ -28,7 +26,7 @@
 .aset-hero.ah-no-webgl .ah-shade { background: radial-gradient(80% 60% at 70% 40%, #3a2418, #0b0908); }
 
 /* ---------- scrolling journey ---------- */
-.ah-journey { position: relative; z-index: 5; height: 900vh; }
+.ah-journey { position: relative; z-index: 5; height: 560vh; }
 .ah-hero {
   height: 100svh;
   display: grid;

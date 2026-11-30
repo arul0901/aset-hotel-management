@@ -11,7 +11,7 @@ export default function JsonLd() {
       name: 'Department of Hotel Management & Culinary Arts'
     },
     url: 'https://www.asetcollege.ac.in/hotel-management',
-    logo: 'https://www.asetcollege.ac.in/assets/img/brand-logo.webp',
+    logo: 'https://aset-hotel-management.vercel.app/assets/brands/brand-logo.webp',
     address: [
       {
         '@type': 'PostalAddress',
@@ -42,7 +42,7 @@ export default function JsonLd() {
       name: 'ASET College - Department of Hotel Management & Culinary Arts',
       sameAs: 'https://www.asetcollege.ac.in'
     },
-    timeRequired: prog.duration,
+    timeRequired: prog.duration.includes('3') ? 'P3Y' : prog.duration.includes('2') ? 'P2Y' : prog.duration.includes('1') ? 'P1Y' : prog.duration,
     educationalCredentialAwarded: prog.title
   }));
 

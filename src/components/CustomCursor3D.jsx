@@ -39,19 +39,24 @@ export default function CustomCursor3D() {
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Attach listeners to interactive elements
-    const interactives = document.querySelectorAll('button, a, input, select, [tabindex="0"]');
-    interactives.forEach((el) => {
-      el.addEventListener('mouseenter', handleMouseEnterInteractive);
-      el.addEventListener('mouseleave', handleMouseLeaveInteractive);
-    });
+    const interactiveSel = 'button, a, input, select, [role="button"], [tabindex="0"]';
+    const handleMouseOver = (e) => {
+      if (e.target instanceof Element && e.target.closest(interactiveSel)) {
+        handleMouseEnterInteractive();
+      }
+    };
+    const handleMouseOut = (e) => {
+      if (e.target instanceof Element && e.target.closest(interactiveSel)) {
+        handleMouseLeaveInteractive();
+      }
+    };
+    document.addEventListener('mouseover', handleMouseOver);
+    document.addEventListener('mouseout', handleMouseOut);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      interactives.forEach((el) => {
-        el.removeEventListener('mouseenter', handleMouseEnterInteractive);
-        el.removeEventListener('mouseleave', handleMouseLeaveInteractive);
-      });
+      document.removeEventListener('mouseover', handleMouseOver);
+      document.removeEventListener('mouseout', handleMouseOut);
     };
   }, []);
 
@@ -63,7 +68,7 @@ export default function CustomCursor3D() {
       />
       <div
         ref={cursorRingRef}
-        className="fixed top-0 left-0 w-8 h-8 border border-[#B99A6B] rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 transition-transform duration-75 ease-out hidden md:block"
+        className="fixed top-0 left-0 w-8 h-8 border border-[#B99A6B] rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 hidden md:block"
       />
     </>
   );

@@ -1,21 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CONTENT } from '../data/hotelManagement.content';
+import { submitLead } from '../utils/submitLead';
 import { Phone, MapPin, MessageSquare, CheckCircle, ArrowUpRight, ExternalLink } from 'lucide-react';
 
-export default function AdmissionsBlock({ preselectedCourse }) {
+const VALID_COURSES = CONTENT.programmes.items.map((p) => p.title);
+
+export default function AdmissionsBlock({ preselectedCourse, onSubmitLead }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    course: preselectedCourse || 'B.Sc. Catering & Hotel Administration',
+    course: VALID_COURSES.includes(preselectedCourse) ? preselectedCourse : VALID_COURSES[0],
     campus: 'Chennai'
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    if (preselectedCourse && VALID_COURSES.includes(preselectedCourse)) {
+      setFormData((prev) => ({ ...prev, course: preselectedCourse }));
+    }
+  }, [preselectedCourse]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-    setSubmitted(true);
+    setError('');
+    setSending(true);
+    try {
+      const handler = onSubmitLead || submitLead;
+      await handler({ ...formData, source: 'admissions-block' });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err?.message || 'Unable to submit right now. Please try again.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const { badge, subheading, campuses, siteLinks } = CONTENT.admissions;
@@ -77,10 +97,11 @@ export default function AdmissionsBlock({ preselectedCourse }) {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
+                    <label htmlFor="adm-name" className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
                       Your Full Name *
                     </label>
                     <input
+                      id="adm-name"
                       type="text"
                       required
                       value={formData.name}
@@ -91,10 +112,11 @@ export default function AdmissionsBlock({ preselectedCourse }) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
+                    <label htmlFor="adm-phone" className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
                       Mobile Number *
                     </label>
                     <input
+                      id="adm-phone"
                       type="tel"
                       required
                       value={formData.phone}
@@ -107,10 +129,11 @@ export default function AdmissionsBlock({ preselectedCourse }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
+                    <label htmlFor="adm-email" className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
                       Email Address
                     </label>
                     <input
+                      id="adm-email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -120,10 +143,11 @@ export default function AdmissionsBlock({ preselectedCourse }) {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
+                    <label htmlFor="adm-campus" className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
                       Preferred Campus
                     </label>
                     <select
+                      id="adm-campus"
                       value={formData.campus}
                       onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
                       className="w-full px-4 py-3 bg-[#FAF8F5] border border-stone-300 rounded-sm text-xs text-[#171D19] focus:border-[#8A4938] focus:bg-white focus:outline-none transition-colors"
@@ -135,10 +159,11 @@ export default function AdmissionsBlock({ preselectedCourse }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
+                  <label htmlFor="adm-course" className="block text-xs font-mono uppercase tracking-wider text-stone-700 mb-1.5 font-medium">
                     Course Interested In
                   </label>
                   <select
+                    id="adm-course"
                     value={formData.course}
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
                     className="w-full px-4 py-3 bg-[#FAF8F5] border border-stone-300 rounded-sm text-xs text-[#171D19] focus:border-[#8A4938] focus:bg-white focus:outline-none transition-colors"
@@ -151,12 +176,19 @@ export default function AdmissionsBlock({ preselectedCourse }) {
                   </select>
                 </div>
 
+                {error && (
+                  <p className="text-xs text-[#DC2626] font-sans" role="alert">
+                    {error}
+                  </p>
+                )}
+
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#171D19] hover:bg-[#8A4938] text-white font-mono text-xs uppercase tracking-widest font-semibold rounded-sm transition-all shadow-md group flex items-center justify-center gap-2"
+                    disabled={sending}
+                    className="w-full py-4 bg-[#171D19] hover:bg-[#8A4938] disabled:opacity-60 text-white font-mono text-xs uppercase tracking-widest font-semibold rounded-sm transition-all shadow-md group flex items-center justify-center gap-2"
                   >
-                    <span>Request a Call Back</span>
+                    <span>{sending ? 'Sending...' : 'Request a Call Back'}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </button>
                   <p className="text-[11px] font-mono text-center text-stone-500 mt-3">

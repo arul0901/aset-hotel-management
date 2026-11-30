@@ -5,7 +5,7 @@ import { Check, ExternalLink } from 'lucide-react';
 const PROG_IMAGES = [
   '/assets/images/prog-bsc.jpg',
   '/assets/images/prog-lateral.jpg',
-  '/assets/images/prog-mba.jpg',
+  '/assets/images/lab-frontoffice.jpg',
   '/assets/images/prog-diploma.jpg'
 ];
 

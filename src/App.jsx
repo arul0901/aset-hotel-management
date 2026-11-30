@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import JsonLd from './components/JsonLd';
 import CustomCursor3D from './components/CustomCursor3D';
 import Navbar from './components/Navbar';
+import { submitLead } from './utils/submitLead';
 import Hero from './components/Hero';
 import BrandMarquee from './components/BrandMarquee';
 import StatsIntro from './components/StatsIntro';
@@ -41,7 +42,8 @@ export default function App() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 0.75,
+      wheelMultiplier: 1.35,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,
@@ -49,15 +51,16 @@ export default function App() {
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(tick);
 
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      gsap.ticker.remove(tick);
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
     };
   }, []);
 
@@ -75,7 +78,7 @@ export default function App() {
       {/* Main Page Content Flow */}
       <main>
         {/* 01. Cinematic Hero with 3D Tilt Card & SEO H1 */}
-        <Hero onOpenCounselling={handleOpenCounselling} />
+        <Hero onOpenCounselling={handleOpenCounselling} onSubmitLead={submitLead} />
 
         {/* 02. Neutral Brand Marquee with Disclaimer Footnote */}
         <BrandMarquee />
@@ -111,7 +114,7 @@ export default function App() {
         <LifeAtAset />
 
         {/* 12. Admissions Block (Chennai & Coimbatore Campuses + Counselling Form) */}
-        <AdmissionsBlock preselectedCourse={selectedCourseForModal} />
+        <AdmissionsBlock preselectedCourse={selectedCourseForModal} onSubmitLead={submitLead} />
 
         {/* 13. FAQ Accordion (11 Verbatim FAQs with Live Search Filter) */}
         <FaqAccordion />
@@ -128,6 +131,7 @@ export default function App() {
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
         defaultCourse={selectedCourseForModal}
+        onSubmitLead={submitLead}
       />
     </div>
   );

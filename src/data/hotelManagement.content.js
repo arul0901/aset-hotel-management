@@ -20,7 +20,7 @@ export const CONTENT = {
         name: "Departments", 
         href: "#",
         subLinks: [
-          { name: "Hotel Management & Culinary Arts", href: "/hotel-management" },
+          { name: "Hotel Management & Culinary Arts", href: "https://www.asetcollege.ac.in/hotel-management" },
           { name: "Aviation", href: "https://www.asetcollege.ac.in/aviation" },
           { name: "Logistics & Shipping", href: "https://www.asetcollege.ac.in/logistics-shipping" },
           { name: "Fire & Industrial Safety", href: "https://www.asetcollege.ac.in/fire-safety" },
@@ -154,7 +154,7 @@ export const CONTENT = {
         number: "08",
         title: "Language proficiency, grooming & outbound kits",
         detail: "English & French communication, executive personality grooming kits, and traditional Atithi Devo Bhava hospitality training.",
-        image: "/assets/images/indian-namaste-welcome.jpg"
+        image: "/assets/images/lab-grooming.jpg"
       }
     ],
     items: [
@@ -186,7 +186,7 @@ export const CONTENT = {
         title: "B.Sc. Catering & Hotel Administration",
         duration: "3 Years",
         eligibility: "12th STD",
-        url: "/hotel-management/bsc-catering-hotel-administration",
+        url: "https://www.asetcollege.ac.in/hotel-management/bsc-catering-hotel-administration",
         facts: [
           "3-year, 6-semester comprehensive university degree",
           "Semester VI is a full-time mandatory industrial internship",
@@ -198,7 +198,7 @@ export const CONTENT = {
         title: "B.Sc. Catering & Hotel Administration (Lateral Entry)",
         duration: "2 Years",
         eligibility: "DOTE 3-Year Diploma",
-        url: "/hotel-management/bsc-catering-hotel-administration-lateral-entry",
+        url: "https://www.asetcollege.ac.in/hotel-management/bsc-catering-hotel-administration-lateral-entry",
         facts: [
           "Direct entry into 2nd year (Semester III)",
           "Exclusively for eligible DOTE 3-year diploma holders",
@@ -210,7 +210,7 @@ export const CONTENT = {
         title: "MBA Hospitality Management",
         duration: "2 Years",
         eligibility: "Any UG Degree",
-        url: "/hotel-management/mba-hospitality-management",
+        url: "https://www.asetcollege.ac.in/hotel-management/mba-hospitality-management",
         facts: [
           "2-year, 4-semester executive postgraduate leadership degree",
           "Strategic property administration, revenue yield & brand marketing",
@@ -222,7 +222,7 @@ export const CONTENT = {
         title: "Professional Dip. in Aviation & Hospitality Mgt (Autonomous course)",
         duration: "6 Months",
         eligibility: "10th Std. Pass",
-        url: "/hotel-management/professional-diploma-aviation-hospitality",
+        url: "https://www.asetcollege.ac.in/hotel-management/professional-diploma-aviation-hospitality",
         facts: [
           "Autonomous 6-month intensive fast-track curriculum",
           "In-flight & airport ground guest handling and airline etiquette",
@@ -282,8 +282,8 @@ export const CONTENT = {
         name: "Internships & Industry Exposure",
         desc: "Internships, industry visits, live projects, guest lectures and expert sessions.",
         links: [
-          { text: "Internship Program", url: "/placement/internships" },
-          { text: "Industrial Visits", url: "/placement/industrial-visits" }
+          { text: "Internship Program", url: "https://www.asetcollege.ac.in/placement/internships" },
+          { text: "Industrial Visits", url: "https://www.asetcollege.ac.in/placement/industrial-visits" }
         ]
       },
       {
@@ -291,7 +291,7 @@ export const CONTENT = {
         name: "Seminars, Workshops & Conferences",
         desc: "Learn from industry experts and meet people from the hospitality world.",
         links: [
-          { text: "Student Events", url: "/student/events" }
+          { text: "Student Events", url: "https://www.asetcollege.ac.in/student/events" }
         ]
       },
       {
@@ -299,7 +299,7 @@ export const CONTENT = {
         name: "Grooming, Language & Soft Skills",
         desc: "Professional grooming and development kits, language proficiency and outbound training.",
         links: [
-          { text: "Campus Life", url: "/about/campus-life" }
+          { text: "Campus Life", url: "https://www.asetcollege.ac.in/about/campus-life" }
         ]
       }
     ]
@@ -379,9 +379,9 @@ export const CONTENT = {
     headline: "Life at ASET",
     note: "Documented student training experiences across culinary arts, guest service, hotel visits, and industry workshops.",
     links: [
-      { text: "Campus Life", url: "/about/campus-life" },
-      { text: "Student Events", url: "/student/events" },
-      { text: "Campus Gallery", url: "/about/campus-life#gallery" }
+      { text: "Campus Life", url: "https://www.asetcollege.ac.in/about/campus-life" },
+      { text: "Student Events", url: "https://www.asetcollege.ac.in/student/events" },
+      { text: "Campus Gallery", url: "https://www.asetcollege.ac.in/about/campus-life#gallery" }
     ]
   },
 
@@ -409,10 +409,10 @@ export const CONTENT = {
     ],
     email: "contact@asetsafety.ac.in",
     siteLinks: [
-      { text: "Apply Online", url: "/admission/apply" },
-      { text: "Admission Requirements", url: "/admission/requirements" },
-      { text: "Placement Support", url: "/about/placement" },
-      { text: "Student Testimonials", url: "/placement/testimonials" }
+      { text: "Apply Online", url: "https://www.asetcollege.ac.in/admission/apply" },
+      { text: "Admission Requirements", url: "https://www.asetcollege.ac.in/admission/requirements" },
+      { text: "Placement Support", url: "https://www.asetcollege.ac.in/about/placement" },
+      { text: "Student Testimonials", url: "https://www.asetcollege.ac.in/placement/testimonials" }
     ]
   },
 
@@ -495,7 +495,7 @@ export const CONTENT = {
         { text: "Fire & Industrial Safety", url: "https://www.asetcollege.ac.in/fire-safety" },
         { text: "Management Studies", url: "https://www.asetcollege.ac.in/management-studies" },
         { text: "School of Commerce", url: "https://www.asetcollege.ac.in/commerce" },
-        { text: "Hotel Management", url: "/hotel-management" }
+        { text: "Hotel Management", url: "https://www.asetcollege.ac.in/hotel-management" }
       ],
       connect: [
         { text: "Instagram", url: "https://instagram.com/asetcollege" },

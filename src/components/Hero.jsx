@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Hero.css';
 import { initHeroScene } from './heroScene';
+import { submitLead } from '../utils/submitLead';
 
 const COURSES = [
   'B.Sc. Catering & Hotel Administration',
@@ -39,7 +40,7 @@ function Words({ text }) {
  *  - onSubmitLead?: (form) => Promise     send the lead to your backend; reject to show an error
  *  - formId?: string                      id of the form (anchor target), default "counselling"
  */
-export default function Hero({ onOpenCounselling, onSubmitLead, formId = 'counselling' }) {
+export default function Hero({ onOpenCounselling, onSubmitLead, formId = 'hero-counselling' }) {
   const rootRef = useRef(null);
   const sceneRef = useRef(null);
   const resetTimer = useRef(0);
@@ -53,7 +54,7 @@ export default function Hero({ onOpenCounselling, onSubmitLead, formId = 'counse
       sceneRef.current = initHeroScene(rootRef.current);
     } catch (e) {
       console.warn('Hero scene failed to initialise:', e);
-      rootRef.current?.classList.add('ah-no-webgl');
+      rootRef.current?.classList.add('ah-no-webgl', 'ready');
     }
     return () => {
       clearTimeout(resetTimer.current);
@@ -71,18 +72,19 @@ export default function Hero({ onOpenCounselling, onSubmitLead, formId = 'counse
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const digits = form.mobile.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
-    if (!form.name.trim()) return setError('Please enter your name.');
-    if (!/^[6-9]\d{9}$/.test(digits)) return setError('Please enter a valid 10-digit mobile number.');
     setError('');
     setStatus('sending');
     try {
-      if (onSubmitLead) await onSubmitLead({ ...form, mobile: digits });
+      if (onSubmitLead) {
+        await onSubmitLead({ ...form, phone: form.mobile, source: 'hero-form' });
+      } else {
+        await submitLead({ ...form, phone: form.mobile, source: 'hero-form' });
+      }
       setStatus('done');
       resetTimer.current = setTimeout(() => { setStatus('idle'); setForm(EMPTY_FORM); }, 4000);
-    } catch {
+    } catch (err) {
       setStatus('idle');
-      setError('Something went wrong. Please try again or call us.');
+      setError(err?.message || 'Something went wrong. Please try again or call us.');
     }
   };
 
@@ -109,7 +111,7 @@ export default function Hero({ onOpenCounselling, onSubmitLead, formId = 'counse
       </nav>
       <div className="ah-count ah-fixed" aria-hidden="true">01 / 06</div>
 
-      <div className="ah-journey">
+      <div className="ah-journey" id="journey">
         <div className="ah-hero">
           <div>
             <p className="ah-eyebrow">

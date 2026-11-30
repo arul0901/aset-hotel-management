@@ -22,6 +22,13 @@ export function initHeroScene(root) {
   canvas.className = 'ah-canvas ah-fixed';
   canvas.setAttribute('aria-hidden', 'true');
   root.prepend(canvas);
+  const onContextLost = (e) => {
+    e.preventDefault();
+    root.classList.add('ah-no-webgl', 'ready');
+    cancelAnimationFrame(raf);
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+  offs.push(() => canvas.removeEventListener('webglcontextlost', onContextLost, false));
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -340,7 +347,13 @@ export function initHeroScene(root) {
   const J = $('.ah-journey'), caps = $$('.ah-cap'), bar = $('.ah-bar'), dots = $$('.ah-dot'), counter = $('.ah-count');
   const tagEls = tags.map((t) => { const e = document.createElement('div'); e.className = 'ah-tag ah-fixed'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i>' + t.text; root.appendChild(e); return e; });
 
-  function metrics() { const vh = innerHeight, top = J.getBoundingClientRect().top + scrollY; return { top, start: top, end: top + J.offsetHeight - vh }; }
+  let cachedMetrics = null;
+  function updateMetrics() {
+    const vh = innerHeight, top = J.getBoundingClientRect().top + scrollY;
+    cachedMetrics = { top, start: top, end: top + J.offsetHeight - vh };
+    return cachedMetrics;
+  }
+  function metrics() { return cachedMetrics || updateMetrics(); }
   function progress() { const { start, end } = metrics(); return Math.min(1, Math.max(0, (scrollY - start) / (end - start))); }
   function goTo(i) { const { start, end } = metrics(); scrollTo({ top: start + (i / 6) * (end - start), behavior: reduce ? 'auto' : 'smooth' }); }
   on('keydown', (e) => { if (['ArrowDown', 'PageDown'].includes(e.key) && e.altKey) { e.preventDefault(); goTo(Math.min(6, Math.round(rig.cur) + 1)); } });
@@ -361,6 +374,7 @@ export function initHeroScene(root) {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); composer.setSize(w, h); composer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.5 : 2));
     camera.aspect = w / h; baseFov = w / h < 1 ? 64 : w / h < 1.5 ? 48 : 38; camera.fov = baseFov; camera.updateProjectionMatrix();
+    updateMetrics();
   }
   on('resize', resize); resize();
   const rig = { cur: 0, tgt: 0, mx: 0, my: 0 };
@@ -379,7 +393,7 @@ export function initHeroScene(root) {
     if (!inView) return;
     const t = (performance.now() - t0) / 1000;
     rig.tgt = pathPos(progress());
-    rig.cur += (rig.tgt - rig.cur) * (reduce ? 1 : 0.075);
+    rig.cur += (rig.tgt - rig.cur) * (reduce ? 1 : 0.15);
     const c = rig.cur;
     setIdx(Math.min(6, Math.round(c)));
     bar.style.transform = `scaleY(${(c / 6).toFixed(4)})`;

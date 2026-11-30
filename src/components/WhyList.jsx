@@ -114,7 +114,7 @@ export default function WhyList({ onOpenCounselling }) {
 
         {/* Compact Layout: 8 Points on Left, Pinned 3D Image on Right */}
         {/* Exact matching height (lg:h-[415px]) for both sides */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch my-auto flex-1 max-h-[415px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch my-auto flex-1 lg:max-h-[415px]">
           
           {/* ========================================================= */}
           {/* LEFT: 8 Points List (Starts at top, ends at bottom)      */}
@@ -144,7 +144,7 @@ export default function WhyList({ onOpenCounselling }) {
                   onMouseEnter={() => handleSelect(index, false)}
                   onFocus={() => handleSelect(index, false)}
                   onClick={() => handleSelect(index, true)}
-                  className={`w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden ${
+                  className={`group w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden ${
                     isActive
                       ? `${accent.bg} ${accent.border} shadow-3d-card translate-x-1`
                       : 'bg-white/80 border-stone-200/90 hover:border-stone-400 hover:bg-white hover:translate-x-0.5'

@@ -134,7 +134,7 @@ export default function PinnedFacilities() {
           <div className="flex items-center gap-3">
             {/* Live Progress Pill */}
             <span className="px-2.5 py-0.5 bg-stone-200/80 rounded-full font-mono text-[10px] sm:text-[11px] text-[#8A4938] font-semibold tracking-wider border border-stone-300/60">
-              Facility 0{current.id} of 06 · {progressPercent}%
+              Facility {current.id} of 06 · {progressPercent}%
             </span>
 
             {/* Prev / Next Controls */}

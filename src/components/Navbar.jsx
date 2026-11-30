@@ -59,6 +59,10 @@ export default function Navbar({ onOpenCounselling }) {
                   >
                     <button
                       type="button"
+                      onClick={() => setDeptDropdownOpen((o) => !o)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') setDeptDropdownOpen(false);
+                      }}
                       className="flex items-center gap-1 hover:text-[#d4142c] transition-colors focus:outline-none cursor-pointer"
                       aria-expanded={deptDropdownOpen}
                     >
@@ -137,8 +141,9 @@ export default function Navbar({ onOpenCounselling }) {
 
       {/* Mobile Drawer */}
       <div
+        aria-hidden={!mobileMenuOpen}
         className={`fixed inset-0 z-30 bg-[#0b0908] text-[#F3EFE6] flex flex-col justify-between p-6 transition-all duration-300 lg:hidden ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto visible' : 'opacity-0 pointer-events-none invisible'
         }`}
       >
         <div className="pt-20 overflow-y-auto">

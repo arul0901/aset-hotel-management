@@ -303,7 +303,7 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
                 className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] font-semibold text-white hover:text-[#B99A6B] transition-colors group/link"
               >
                 <span>View all Indian suites &amp; villas</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#B99A6B] transform group-link-hover:translate-x-1.5 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#B99A6B] transform group-hover/link:translate-x-1.5 transition-transform" />
               </a>
 
               <div className="flex items-center gap-2 text-[11px] font-mono text-stone-400">
@@ -362,7 +362,7 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
                     className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-white hover:text-[#B99A6B] transition-colors group/btn cursor-pointer"
                   >
                     <span>Request Details</span>
-                    <ArrowRight className="w-3 h-3 text-[#B99A6B] transform group-btn-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3 h-3 text-[#B99A6B] transform group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                   <span className="text-[11px] font-mono text-stone-400">
                     ASET Lab
