@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg-white: #ffffff;
+    --color-bg-ivory: #FAF8F5;
+    --color-bg-subtle: #F4F1EA;
+    --color-text-primary: #171D19;
+    --color-text-secondary: #4A524D;
+    --color-text-muted: #6E7570;
+    --color-terracotta: #DC2626; /* Upgraded to ASET Logo Crimson Red */
+    --color-gold: #D97706; /* ASET Logo Laurel Gold */
+    --color-gold-light: #D4AF37;
+    --color-blue: #0284C7; /* ASET Logo Globe Blue */
+    --color-emerald: #16A34A; /* ASET Logo Globe Green */
+    --color-sage: #5F6658;
+    --color-border: #E5E0D6;
+    --color-border-light: #ECE8E0;
+  }
+
+  html {
+    font-size: 90%; /* Scale all rem-based typography, spacing, padding, margins, and widths by 10% */
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #171D19;
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #8A4938;
+    color: #ffffff;
+  }
+}
+
+/* Custom Typography Utilities */
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+.font-sans {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
+
+/* 3D Transform & Perspective Utilities */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+.translate-z-40 {
+  transform: translateZ(40px);
+}
+
+.translate-z-50 {
+  transform: translateZ(50px);
+}
+
+/* Luxury 3D Shadow Tokens (Eliminates flat/plain look) */
+.shadow-3d-card {
+  box-shadow: 
+    0 10px 30px -10px rgba(23, 29, 25, 0.08),
+    0 20px 40px -15px rgba(138, 73, 56, 0.05),
+    0 0 0 1px rgba(23, 29, 25, 0.06);
+}
+
+.shadow-3d-hover {
+  box-shadow: 
+    0 25px 50px -15px rgba(138, 73, 56, 0.16),
+    0 10px 20px -5px rgba(23, 29, 25, 0.06),
+    0 0 0 1px rgba(138, 73, 56, 0.3);
+}
+
+.shadow-3d-floating {
+  box-shadow: 
+    0 35px 70px -20px rgba(23, 29, 25, 0.12),
+    0 15px 30px -10px rgba(138, 73, 56, 0.08),
+    0 0 0 1px rgba(185, 154, 107, 0.35);
+}
+
+/* 3D Sheen Glare Effect */
+.sheen-overlay {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.4) 45%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.4) 55%,
+    rgba(255, 255, 255, 0) 70%,
+    transparent 100%
+  );
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* Luxury Grain & Texture Overlay */
+.bg-grain-luxury {
+  background-image: 
+    radial-gradient(rgba(23, 29, 25, 0.035) 1px, transparent 0),
+    linear-gradient(to bottom, #ffffff, #FAF8F5);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Subtle Editorial Watermark */
+.editorial-watermark {
+  user-select: none;
+  pointer-events: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: rgba(23, 29, 25, 0.03);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+/* ASET Logo Multi-Color Gradients */
+.bg-aset-spectrum {
+  background: linear-gradient(90deg, #DC2626 0%, #D97706 33%, #0284C7 66%, #16A34A 100%);
+}
+
+.text-aset-gradient {
+  background: linear-gradient(125deg, #DC2626 0%, #D97706 50%, #0284C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-aset-glow {
+  box-shadow: 0 12px 35px -10px rgba(220, 38, 38, 0.18), 0 8px 20px -8px rgba(2, 132, 199, 0.14);
+}
+
+/* Marquee Animations */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 35s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #D8D2C6;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8A4938;
+}
+
+/* Lenis smooth scroll recommended styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ===================================================================== */
+/* 3D Scroll Hero Architecture & Masked Word Reveal Animations           */
+/* ===================================================================== */
+@keyframes scrollLineGrow {
+  0% { transform: scaleX(0); opacity: 1; }
+  60% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.scroll-hero-line {
+  display: block;
+  width: 46px;
+  height: 1.5px;
+  transform-origin: left;
+  animation: scrollLineGrow 2.2s ease-in-out infinite;
+}
+
+@keyframes tagPulseRing {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hero-acc, #ff9a45) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.hero-tag-pulse {
+  animation: tagPulseRing 1.8s infinite;
+}
+
+/* Word-by-word masked vertical slide reveal */
+.hero-word-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-right: 0.22em;
+}
+
+.hero-word-clip span {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 65ms);
+}
+
+.hero-cap-on .hero-word-clip span {
+  transform: translateY(0%);
+}
+
+.hero-cap-desc {
+  transform: translateY(14px);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s, opacity 0.65s ease 0.22s;
+}
+
+.hero-cap-on .hero-cap-desc {
+  transform: translateY(0);
+  opacity: 0.92;
+}
+
+/* Side Navigation Rail Dots */
+.hero-rail-dot::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #6b6560;
+  transition: 0.3s ease;
+}
+
+.hero-rail-dot.is-active::before {
+  background: var(--hero-acc, #d4142c);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hero-acc, #d4142c) 30%, transparent);
+}
+
+.hero-rail-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font: 500 10px "DM Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: rgba(15, 13, 12, 0.88);
+  color: #F3EFE6;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-rail-dot:hover::after,
+.hero-rail-dot:focus-visible::after,
+.hero-rail-dot.is-active::after {
+  opacity: 0.96;
+}
+
+@media (max-width: 860px) {
+  .hero-rail-dot::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word-clip span,
+  .hero-cap-desc {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .scroll-hero-line {
+    animation: none !important;
+  }
+}
