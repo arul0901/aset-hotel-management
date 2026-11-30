@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function WhyList({ onOpenCounselling }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
   const sectionRef = useRef(null);
   const imageStageRef = useRef(null);
   const captionRef = useRef(null);
@@ -28,6 +29,7 @@ export default function WhyList({ onOpenCounselling }) {
   // Handle selection (Hover or Click)
   const handleSelect = (index, shouldSyncScroll = false) => {
     if (index === activeIndex) return;
+    activeIndexRef.current = index;
     setActiveIndex(index);
 
     // Text slide up animation in image overlay
@@ -43,7 +45,11 @@ export default function WhyList({ onOpenCounselling }) {
     if (shouldSyncScroll && triggerRef.current) {
       const tr = triggerRef.current;
       const targetScroll = tr.start + (index / (pillars.length - 1)) * (tr.end - tr.start);
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(targetScroll);
+      } else {
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      }
     }
   };
 
@@ -66,7 +72,10 @@ export default function WhyList({ onOpenCounselling }) {
             Math.floor(progress * pillars.length),
             pillars.length - 1
           );
-          setActiveIndex(step);
+          if (activeIndexRef.current !== step) {
+            activeIndexRef.current = step;
+            setActiveIndex(step);
+          }
         }
       });
 
@@ -86,15 +95,15 @@ export default function WhyList({ onOpenCounselling }) {
     <section
       id="why-aset"
       ref={sectionRef}
-      className="min-h-screen lg:h-screen pt-20 sm:pt-24 pb-4 sm:pb-6 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col justify-between"
+      className="lg:h-screen py-12 sm:py-16 lg:pt-24 lg:pb-6 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col justify-between"
       aria-label="Why Hotel Management from ASET"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         
         {/* Compact Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 sm:mb-6 gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-6 gap-2 sm:gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-[0.25em] text-[#DC2626] uppercase mb-1 font-bold">
+            <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#DC2626] uppercase mb-1 font-bold">
               <Sparkles className="w-3 h-3 text-[#D97706]" />
               <span>{CONTENT.whyAset.badge}</span>
             </div>
@@ -104,23 +113,22 @@ export default function WhyList({ onOpenCounselling }) {
           </div>
           
           {/* Synchronized Step Progress Badge */}
-          <div className="flex items-center gap-2.5 text-[11px] font-mono text-stone-600">
+          <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-mono text-stone-600 self-start sm:self-auto">
             <span className="hidden sm:inline">Synchronized:</span>
-            <span className="px-2.5 py-0.5 bg-gradient-to-r from-red-50 to-amber-50 rounded-full font-bold text-[#DC2626] tracking-wider border border-red-200 text-[11px]">
+            <span className="px-2.5 py-0.5 bg-gradient-to-r from-red-50 to-amber-50 rounded-full font-bold text-[#DC2626] tracking-wider border border-red-200 text-[10px] sm:text-[11px]">
               Pillar 0{activeIndex + 1} of 08 · {progressPercent}%
             </span>
           </div>
         </div>
 
-        {/* Compact Layout: 8 Points on Left, Pinned 3D Image on Right */}
-        {/* Exact matching height (lg:h-[415px]) for both sides */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch my-auto flex-1 lg:max-h-[415px]">
+        {/* Adjacent Side-by-Side Layout on Mobile, Tablet & Desktop */}
+        <div className="grid grid-cols-12 gap-2.5 sm:gap-4 lg:gap-8 items-stretch my-auto flex-1 lg:max-h-[415px]">
           
           {/* ========================================================= */}
-          {/* LEFT: 8 Points List (Starts at top, ends at bottom)      */}
+          {/* LEFT: 8 Points List                                       */}
           {/* ========================================================= */}
           <div
-            className="lg:col-span-7 flex flex-col justify-between h-full space-y-1.5 lg:space-y-0 relative"
+            className="col-span-7 flex flex-col justify-between h-full space-y-1 sm:space-y-1.5 lg:space-y-0 relative"
             role="listbox"
             aria-label="Why Hotel Management from ASET 8 Pillars"
           >
@@ -144,24 +152,24 @@ export default function WhyList({ onOpenCounselling }) {
                   onMouseEnter={() => handleSelect(index, false)}
                   onFocus={() => handleSelect(index, false)}
                   onClick={() => handleSelect(index, true)}
-                  className={`group w-full text-left px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden ${
+                  className={`group w-full text-left px-2 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden ${
                     isActive
-                      ? `${accent.bg} ${accent.border} shadow-3d-card translate-x-1`
-                      : 'bg-white/80 border-stone-200/90 hover:border-stone-400 hover:bg-white hover:translate-x-0.5'
+                      ? `${accent.bg} ${accent.border} shadow-3d-card sm:translate-x-1`
+                      : 'bg-white/80 border-stone-200/90 hover:border-stone-400 hover:bg-white'
                   }`}
                 >
                   {/* Left Accent Bar for Active State */}
                   <div
-                    className={`absolute left-0 top-0 bottom-0 w-1.5 ${accent.bar} transition-all duration-200 ${
+                    className={`absolute left-0 top-0 bottom-0 w-1 sm:w-1.5 ${accent.bar} transition-all duration-200 ${
                       isActive ? 'opacity-100' : 'opacity-0'
                     }`}
                     aria-hidden="true"
                   />
 
-                  <div className="flex items-center gap-3 sm:gap-3.5 pr-2">
+                  <div className="flex items-start sm:items-center gap-1.5 sm:gap-3 lg:gap-3.5 pr-1 sm:pr-2">
                     {/* Number */}
                     <span
-                      className={`font-mono text-xs font-bold tracking-wider transition-colors duration-200 shrink-0 ${
+                      className={`font-mono text-[10px] sm:text-xs font-bold tracking-wider transition-colors duration-200 shrink-0 mt-0.5 sm:mt-0 ${
                         isActive ? accent.text : 'text-stone-400'
                       }`}
                     >
@@ -171,14 +179,14 @@ export default function WhyList({ onOpenCounselling }) {
                     {/* Title & Micro-detail */}
                     <div>
                       <h3
-                        className={`font-serif text-xs sm:text-sm lg:text-[15px] leading-snug transition-colors duration-200 ${
+                        className={`font-serif text-[11px] sm:text-xs md:text-sm lg:text-[15px] leading-snug transition-colors duration-200 ${
                           isActive ? 'text-[#171D19] font-medium' : 'text-stone-700 font-normal'
                         }`}
                       >
                         {item.title}
                       </h3>
                       {isActive && item.detail && (
-                        <p className="text-[10px] sm:text-[11px] text-stone-500 font-sans mt-0.5 line-clamp-1">
+                        <p className="hidden md:block text-[10px] sm:text-[11px] text-stone-500 font-sans mt-0.5 line-clamp-1">
                           {item.detail}
                         </p>
                       )}
@@ -186,7 +194,7 @@ export default function WhyList({ onOpenCounselling }) {
                   </div>
 
                   {/* Indicator Arrow / Active Chevron */}
-                  <div className="shrink-0 pl-1">
+                  <div className="hidden sm:block shrink-0 pl-1">
                     <ChevronRight
                       className={`w-3.5 h-3.5 transition-all duration-200 ${
                         isActive 
@@ -198,20 +206,15 @@ export default function WhyList({ onOpenCounselling }) {
                 </button>
               );
             })}
-
-            {/* Mandatory Verified Footnote at bottom */}
-            <div className="pt-1.5 text-[10px] font-mono text-stone-500 italic flex items-center justify-between">
-              <span>{CONTENT.whyAset.footnote}</span>
-            </div>
           </div>
 
           {/* ========================================================= */}
-          {/* RIGHT: Compact Photographic 3D Showcase Card              */}
+          {/* RIGHT: Adjacent Photographic 3D Showcase Card             */}
           {/* ========================================================= */}
-          <div className="lg:col-span-5 flex flex-col justify-between">
+          <div className="col-span-5 flex flex-col justify-between">
             <div
               ref={card3DRef}
-              className="relative w-full h-[306px] sm:h-[360px] lg:h-[415px] rounded-xl overflow-hidden border border-stone-300/80 bg-stone-900 shadow-3d-floating preserve-3d transition-shadow duration-300 group flex flex-col justify-end"
+              className="relative w-full h-full min-h-[260px] sm:min-h-[340px] lg:h-[415px] rounded-lg sm:rounded-xl overflow-hidden border border-stone-300/80 bg-stone-900 shadow-3d-floating preserve-3d transition-shadow duration-300 group flex flex-col justify-end"
             >
               {/* Dynamic 3D Sheen Glare */}
               <div ref={glareRef} className="sheen-overlay absolute -inset-full opacity-0 pointer-events-none z-30" />
@@ -236,18 +239,18 @@ export default function WhyList({ onOpenCounselling }) {
 
               {/* Dark Gradient Vignette for Text Contrast */}
               <div 
-                className="absolute inset-0 z-20 bg-gradient-to-t from-black/95 via-black/40 to-transparent pointer-events-none" 
+                className="absolute inset-0 z-20 bg-gradient-to-t from-black/95 via-black/45 to-transparent pointer-events-none" 
                 aria-hidden="true" 
               />
 
               {/* Top Step Pill Badge + Live Synchronized Progress Line */}
-              <div className="absolute top-3 left-3 right-3 z-30 flex items-center justify-between">
-                <span className="px-2.5 py-0.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-mono text-white tracking-widest uppercase">
+              <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-30 flex items-center justify-between gap-1">
+                <span className="px-2 py-0.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[9px] sm:text-[10px] font-mono text-white tracking-widest uppercase">
                   {currentPillar.number} / 08
                 </span>
 
                 {/* Micro Progress Bar */}
-                <div className="w-20 h-1 bg-white/20 rounded-full overflow-hidden">
+                <div className="hidden sm:block w-16 md:w-20 h-1 bg-white/20 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-[#B99A6B] transition-all duration-300 ease-out"
                     style={{ width: `${progressPercent}%` }}
@@ -258,35 +261,40 @@ export default function WhyList({ onOpenCounselling }) {
               {/* Bottom Caption Overlay */}
               <div
                 ref={captionRef}
-                className="relative z-30 p-4 sm:p-5 lg:p-6 flex flex-col items-start gap-1.5 text-white"
+                className="relative z-30 p-2.5 sm:p-4 lg:p-6 flex flex-col items-start gap-1 sm:gap-1.5 text-white"
               >
-                <span className="text-[9px] font-mono uppercase tracking-[0.25em] text-[#B99A6B] font-semibold">
+                <span className="hidden sm:block text-[9px] font-mono uppercase tracking-[0.25em] text-[#B99A6B] font-semibold">
                   ASET HOSPITALITY PILLAR {currentPillar.number}
                 </span>
 
-                <h4 className="font-serif text-base sm:text-lg lg:text-xl font-light leading-snug">
+                <h4 className="font-serif text-xs sm:text-base lg:text-xl font-light leading-snug line-clamp-2 sm:line-clamp-none">
                   {currentPillar.title}
                 </h4>
 
                 {currentPillar.detail && (
-                  <p className="text-[11px] sm:text-xs text-stone-300 font-sans leading-relaxed line-clamp-2">
+                  <p className="hidden sm:block text-[11px] sm:text-xs text-stone-300 font-sans leading-relaxed line-clamp-2">
                     {currentPillar.detail}
                   </p>
                 )}
 
-                <div className="pt-1">
+                <div className="pt-0.5 sm:pt-1">
                   <button
                     onClick={() => onOpenCounselling && onOpenCounselling(currentPillar.title)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-[#FAF8F5] hover:text-[#B99A6B] transition-colors group/cta"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 text-[9px] sm:text-[11px] font-mono uppercase tracking-wider sm:tracking-widest text-[#FAF8F5] hover:text-[#B99A6B] transition-colors group/cta"
                   >
-                    <span>Talk to Admissions</span>
-                    <ArrowRight className="w-3 h-3 transform group-hover/cta:translate-x-1 transition-transform" />
+                    <span>Admissions</span>
+                    <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 transform group-hover/cta:translate-x-1 transition-transform" />
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
+        </div>
+
+        {/* Mandatory Verified Footnote at bottom */}
+        <div className="pt-2.5 sm:pt-2 text-[9px] sm:text-[10px] font-mono text-stone-500 italic">
+          <span>{CONTENT.whyAset.footnote}</span>
         </div>
 
       </div>

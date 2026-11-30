@@ -1,152 +1,259 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
-const GALLERY_FACILITIES = [
-  {
-    id: '01',
-    name: 'Modern Food Production Kitchen',
-    desc: 'Hands-on training in regional Indian gastronomy, tandoor cookery and commercial production.',
-    image: '/assets/images/indian-chef-curry.jpg'
-  },
-  {
-    id: '02',
-    name: 'Bakery & Confectionery Lab',
-    desc: 'Traditional Indian mithai craftsmanship, artisan breads and French patisserie.',
-    image: '/assets/images/indian-sweets-bakery.jpg'
-  },
-  {
-    id: '03',
-    name: 'Training Restaurant & Bar',
-    desc: 'Royal Indian silver thali banqueting, Gueridon service and mocktail mixology.',
-    image: '/assets/images/indian-thali-dining.jpg'
-  },
-  {
-    id: '04',
-    name: 'Front Office Lab',
-    desc: 'Atithi Devo Bhava guest reception, Opera PMS software, reservations and 5-star concierge.',
-    image: '/assets/images/indian-hotel-lobby.jpg'
-  },
-  {
-    id: '05',
-    name: 'Housekeeping Lab & Training Guest Room',
-    desc: 'Five-star suite styling, linen care, and room management matching Taj and ITC Grand Chola.',
-    image: '/assets/images/indian-palace-suite.jpg'
-  },
-  {
-    id: '06',
-    name: 'Hospitality Technology & Food Safety',
-    desc: 'Computer operations, digital POS systems and FSSAI food safety hygiene standards.',
-    image: '/assets/images/lab-technology.jpg'
-  }
+// 5-column editorial mosaic matching the studio lookbook layout,
+// collapsing cleanly to a balanced 2-column mobile grid.
+const MOSAIC_COLUMNS = [
+  [
+    {
+      id: '01',
+      name: 'Commercial Kitchen Lab',
+      category: '01 · Food Production',
+      desc: 'Hands-on training in regional Indian gastronomy, tandoor cookery and commercial production.',
+      image: '/assets/images/indian-chef-curry.jpg',
+      weight: 1.25,
+    },
+    {
+      id: '02',
+      name: 'Tandoor & Live Grill',
+      category: '01 · Food Production',
+      desc: 'Dedicated clay-oven and live kitchen station for regional Indian culinary mastery.',
+      image: '/assets/images/indian-tandoor-chef.jpg',
+      weight: 0.85,
+    },
+    {
+      id: '03',
+      name: 'Culinary Prep Studio',
+      category: '01 · Food Production',
+      desc: 'Stainless-steel culinary workstations built to five-star hotel brigade standards.',
+      image: '/assets/images/gallery-kitchen-1.jpg',
+      weight: 0.90,
+    },
+  ],
+  [
+    {
+      id: '04',
+      name: 'Housekeeping & Guest Suite',
+      category: '05 · Accommodation',
+      desc: 'Five-star suite styling, linen care, and room management matching Taj and ITC Grand Chola.',
+      image: '/assets/images/indian-palace-suite.jpg',
+      weight: 1.35,
+      featured: true,
+    },
+    {
+      id: '05',
+      name: 'Bakery & Patisserie',
+      category: '02 · Bakery',
+      desc: 'Artisan breads, French patisserie, chocolate tempering and plated desserts.',
+      image: '/assets/images/gallery-pastry-1.jpg',
+      weight: 1.05,
+    },
+    {
+      id: '06',
+      name: 'Artisan Bread & Mithai',
+      category: '02 · Bakery',
+      desc: 'Commercial deck ovens, dough sheeters and traditional confectionery prep.',
+      image: '/assets/images/lab-bakery.jpg',
+      weight: 0.60,
+    },
+  ],
+  [
+    {
+      id: '07',
+      name: 'Training Restaurant',
+      category: '03 · F&B Service',
+      desc: 'Silver service, Gueridon flambé tableside service and fine-dining etiquette.',
+      image: '/assets/images/lab-restaurant.jpg',
+      weight: 0.70,
+    },
+    {
+      id: '08',
+      name: 'Royal Banquet & Thali',
+      category: '03 · F&B Service',
+      desc: 'Large-format banquet setups, silver thali service and formal table styling.',
+      image: '/assets/images/indian-thali-dining.jpg',
+      weight: 1.60,
+    },
+    {
+      id: '09',
+      name: 'Mocktail & Beverage Bar',
+      category: '03 · F&B Service',
+      desc: 'Barista craft, mocktail mixology and beverage inventory operations.',
+      image: '/assets/images/gallery-bar-1.jpg',
+      weight: 0.70,
+    },
+  ],
+  [
+    {
+      id: '10',
+      name: 'Front Office & Concierge',
+      category: '04 · Rooms Division',
+      desc: 'Atithi Devo Bhava guest reception, Opera PMS software, reservations and 5-star concierge.',
+      image: '/assets/images/lab-frontoffice.jpg',
+      weight: 1.15,
+    },
+    {
+      id: '11',
+      name: 'Grand Lobby Simulation',
+      category: '04 · Rooms Division',
+      desc: 'Check-in, check-out, bell desk coordination and VIP guest handling.',
+      image: '/assets/images/indian-palace-hotel.jpg',
+      weight: 0.90,
+    },
+    {
+      id: '12',
+      name: 'Grooming & Soft Skills',
+      category: '06 · Professionalism',
+      desc: 'Executive grooming, hospitality etiquette and international communication labs.',
+      image: '/assets/images/lab-grooming.jpg',
+      weight: 0.95,
+    },
+  ],
+  [
+    {
+      id: '13',
+      name: 'Hospitality Tech & Safety',
+      category: '06 · Tech & FSSAI',
+      desc: 'Computer operations, digital POS systems and FSSAI food safety hygiene standards.',
+      image: '/assets/images/lab-technology.jpg',
+      weight: 1.10,
+    },
+    {
+      id: '14',
+      name: 'Chennai Campus',
+      category: 'Campus · Irulapalayam',
+      desc: 'Full-scale practical culinary, F&B, front office and housekeeping labs in Chennai.',
+      image: '/assets/images/campus-chennai.jpg',
+      weight: 1.30,
+    },
+    {
+      id: '15',
+      name: 'Coimbatore Campus',
+      category: 'Campus · Saravanampatti',
+      desc: 'Dedicated hospitality & culinary training infrastructure at our Coimbatore campus.',
+      image: '/assets/images/campus-coimbatore.jpg',
+      weight: 0.60,
+    },
+  ],
 ];
 
-export default function GalleryLightbox() {
-  const [activePhoto, setActivePhoto] = useState(null);
-  const triggerRef = useRef(null);
+const ALL_ITEMS = MOSAIC_COLUMNS.flat();
 
-  // Keyboard navigation for accessible lightbox
+export default function GalleryLightbox() {
+  const [activeIndex, setActiveIndex] = useState(null);
+  const triggerRef = useRef(null);
+  const closeBtnRef = useRef(null);
+
+  const activePhoto = activeIndex !== null ? ALL_ITEMS[activeIndex] : null;
+
   useEffect(() => {
+    if (activeIndex === null) return;
+    const rafId = requestAnimationFrame(() => closeBtnRef.current?.focus());
     const handleKeyDown = (e) => {
-      if (!activePhoto) return;
       if (e.key === 'Escape') {
-        setActivePhoto(null);
+        setActiveIndex(null);
         triggerRef.current?.focus();
-      }
-      if (e.key === 'ArrowRight') {
-        const nextIdx = (activePhoto.index + 1) % GALLERY_FACILITIES.length;
-        setActivePhoto({ ...GALLERY_FACILITIES[nextIdx], index: nextIdx });
-      }
-      if (e.key === 'ArrowLeft') {
-        const prevIdx =
-          (activePhoto.index - 1 + GALLERY_FACILITIES.length) % GALLERY_FACILITIES.length;
-        setActivePhoto({ ...GALLERY_FACILITIES[prevIdx], index: prevIdx });
+      } else if (e.key === 'ArrowRight') {
+        setActiveIndex((i) => (i + 1) % ALL_ITEMS.length);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveIndex((i) => (i - 1 + ALL_ITEMS.length) % ALL_ITEMS.length);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activePhoto]);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeIndex]);
 
-  const openLightbox = (item, index, e) => {
+  const openItem = (id, e) => {
     triggerRef.current = e.currentTarget;
-    setActivePhoto({ ...item, index });
+    const idx = ALL_ITEMS.findIndex((item) => item.id === id);
+    if (idx !== -1) setActiveIndex(idx);
   };
 
   return (
-    <section id="infrastructure" className="py-24 sm:py-32 bg-[#FAF8F5] border-t border-stone-200 relative perspective-1200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+    <section id="infrastructure" className="py-20 sm:py-28 bg-white border-t border-stone-200 relative z-30">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
+        {/* Clean Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 px-1">
           <div>
-            <span className="text-xs font-mono tracking-[0.3em] text-[#8A4938] uppercase block mb-3 font-semibold">
+            <span className="text-[11px] font-mono tracking-[0.28em] text-[#8A4938] uppercase block mb-2 font-semibold">
               Training Facilities (01–06)
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#171D19] font-normal leading-tight">
-              CAMPUS INFRASTRUCTURE <br />
+            <h2 className="font-serif text-3xl sm:text-5xl text-[#171D19] font-normal leading-[1.08]">
+              CAMPUS INFRASTRUCTURE{' '}
               <span className="italic text-[#8A4938]">&amp; TRAINING LABS.</span>
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-stone-600 max-w-sm font-sans">
-            Asymmetric showcase of our six verified departmental training laboratories. Click any space to launch the full-screen inspector.
+            Explore our six departmental training laboratories and dual-campus spaces. Tap any frame to inspect.
           </p>
         </div>
 
-        {/* Asymmetric 3D Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {GALLERY_FACILITIES.map((fac, index) => {
-            const isTall = index === 0 || index === 3;
-
-            return (
-              <div
-                key={fac.id}
-                onClick={(e) => openLightbox(fac, index, e)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openLightbox(fac, index, e);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label={`View full details of ${fac.name}`}
-                className={`group relative rounded-sm overflow-hidden border border-stone-300 bg-white cursor-pointer transition-all duration-500 hover:border-[#8A4938] shadow-3d-card hover:shadow-3d-hover hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-[#8A4938] ${
-                  isTall ? 'md:row-span-2' : ''
-                }`}
-              >
-                <div className={`relative w-full ${isTall ? 'h-[460px] md:h-full' : 'h-[260px] sm:h-[300px]'}`}>
+        {/* Desktop 5-Column Studio Mosaic with Flush Bottom Baseline */}
+        <div className="hidden lg:grid grid-cols-5 gap-2.5 h-[680px] xl:h-[750px] 2xl:h-[820px]">
+          {MOSAIC_COLUMNS.map((col, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-2.5 h-full min-h-0">
+              {col.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={(e) => openItem(item.id, e)}
+                  aria-label={`Inspect ${item.name}`}
+                  style={{ flex: `${item.weight} 1 0%` }}
+                  className="group relative w-full min-h-0 overflow-hidden bg-stone-100 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4938]"
+                >
                   <img
-                    src={fac.image}
-                    alt={fac.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src={item.image}
+                    alt={item.name}
                     loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-90 group-hover:opacity-75 transition-opacity" />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                  <span
+                    className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white/95 backdrop-blur-sm text-[#171D19] text-[11px] font-sans font-medium shadow-md transition-all duration-300 ${
+                      item.featured
+                        ? 'opacity-100 translate-y-0'
+                        : 'opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0'
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    <ArrowRight className="w-3 h-3 text-[#8A4938] transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
 
-                  {/* Mono Label with 3D shadow */}
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-white/95 backdrop-blur-md border border-stone-200 text-[#8A4938] font-mono text-[10px] uppercase tracking-wider rounded-sm font-semibold shadow-xs">
-                      Facility {fac.id}
-                    </span>
-                  </div>
-
-                  {/* Maximize Icon */}
-                  <div className="absolute top-4 right-4 p-2 rounded-sm bg-white/80 border border-stone-200 text-[#171D19] opacity-0 group-hover:opacity-100 transition-all group-hover:scale-110">
-                    <Maximize2 className="w-4 h-4 text-[#8A4938]" />
-                  </div>
-
-                  {/* Details Overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6 space-y-1.5 text-white">
-                    <h3 className="font-serif text-lg sm:text-xl text-white leading-snug group-hover:text-amber-200 transition-colors">
-                      {fac.name}
-                    </h3>
-                    <p className="text-xs text-stone-200 font-sans line-clamp-2">
-                      {fac.desc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        {/* Mobile & Tablet Balanced Mosaic */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:hidden gap-2">
+          {ALL_ITEMS.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={(e) => openItem(item.id, e)}
+              aria-label={`Inspect ${item.name}`}
+              className={`group relative w-full overflow-hidden bg-stone-100 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4938] ${
+                idx % 5 === 0 ? 'col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5]' : 'aspect-[4/5]'
+              }`}
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              <span className="absolute bottom-2 left-2 right-2 inline-flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-sm bg-white/95 text-[#171D19] text-[11px] font-sans font-medium shadow-sm">
+                <span className="truncate">{item.name}</span>
+                <ArrowRight className="w-3 h-3 text-[#8A4938] shrink-0" />
+              </span>
+            </button>
+          ))}
         </div>
       </div>
 
@@ -158,7 +265,7 @@ export default function GalleryLightbox() {
           aria-label={activePhoto.name}
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
           onClick={() => {
-            setActivePhoto(null);
+            setActiveIndex(null);
             triggerRef.current?.focus();
           }}
         >
@@ -166,69 +273,60 @@ export default function GalleryLightbox() {
             className="relative max-w-5xl w-full bg-white border border-stone-200 rounded-sm overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
+              ref={closeBtnRef}
+              type="button"
               onClick={() => {
-                setActivePhoto(null);
+                setActiveIndex(null);
                 triggerRef.current?.focus();
               }}
-              className="absolute top-4 right-4 z-10 p-2.5 rounded-sm bg-white/90 border border-stone-200 text-[#171D19] hover:text-[#8A4938] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A4938]"
-              aria-label="Close Lightbox"
+              className="absolute top-4 right-4 z-10 p-2.5 rounded-sm bg-white/95 border border-stone-200 text-[#171D19] hover:text-[#8A4938] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#8A4938]"
+              aria-label="Close lightbox"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Navigation Arrows */}
-            <button
-              onClick={() => {
-                const prevIdx =
-                  (activePhoto.index - 1 + GALLERY_FACILITIES.length) %
-                  GALLERY_FACILITIES.length;
-                setActivePhoto({ ...GALLERY_FACILITIES[prevIdx], index: prevIdx });
-              }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-sm bg-white/90 border border-stone-200 text-[#171D19] hover:text-[#8A4938] transition-colors shadow-sm"
-              aria-label="Previous facility"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <button
-              onClick={() => {
-                const nextIdx = (activePhoto.index + 1) % GALLERY_FACILITIES.length;
-                setActivePhoto({ ...GALLERY_FACILITIES[nextIdx], index: nextIdx });
-              }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-sm bg-white/90 border border-stone-200 text-[#171D19] hover:text-[#8A4938] transition-colors shadow-sm"
-              aria-label="Next facility"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            {/* Image Preview */}
-            <div className="relative h-[380px] sm:h-[500px] overflow-hidden bg-stone-900">
+            <div className="relative aspect-[16/10] max-h-[70vh] bg-stone-950 flex items-center justify-center">
               <img
                 src={activePhoto.image}
                 alt={activePhoto.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((i) => (i - 1 + ALL_ITEMS.length) % ALL_ITEMS.length)}
+                className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-white/95 border border-stone-200 text-[#171D19] hover:text-[#8A4938] shadow-md transition-transform active:scale-95"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveIndex((i) => (i + 1) % ALL_ITEMS.length)}
+                className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-white/95 border border-stone-200 text-[#171D19] hover:text-[#8A4938] shadow-md transition-transform active:scale-95"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
             </div>
 
-            {/* Lightbox Caption & Counter */}
-            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+            <div className="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-stone-200">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#8A4938] block font-semibold">
-                  Facility {activePhoto.index + 1} of {GALLERY_FACILITIES.length} · ASET College
+                <span className="text-xs font-mono uppercase tracking-widest text-[#8A4938] font-semibold">
+                  {activePhoto.category} · {activeIndex + 1} / {ALL_ITEMS.length}
                 </span>
-                <h3 className="font-serif text-2xl text-[#171D19] mt-1">
+                <h3 className="font-serif text-xl sm:text-2xl text-[#171D19] mt-0.5">
                   {activePhoto.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 mt-1 font-sans">
                   {activePhoto.desc}
                 </p>
               </div>
-
-              <span className="font-mono text-xs text-stone-400 shrink-0">
-                Esc to Close · Arrows to Navigate
-              </span>
+              <div className="text-xs font-mono text-stone-500 shrink-0 hidden sm:block">
+                Use ← → keys · ESC to close
+              </div>
             </div>
           </div>
         </div>

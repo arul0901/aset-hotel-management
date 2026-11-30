@@ -18,7 +18,6 @@ import AudienceList from './components/AudienceList';
 import GalleryLightbox from './components/GalleryLightbox';
 import LearningExperiences from './components/LearningExperiences';
 import CareerPath from './components/CareerPath';
-import LifeAtAset from './components/LifeAtAset';
 import AdmissionsBlock from './components/AdmissionsBlock';
 import FaqAccordion from './components/FaqAccordion';
 import RevealFooter from './components/RevealFooter';
@@ -42,12 +41,17 @@ export default function App() {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 0.75,
-      wheelMultiplier: 1.35,
+      duration: 1.15,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.6,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,
+      autoResize: true,
     });
+
+    // Expose Lenis globally so components can use lenis.scrollTo() instead of window.scrollTo
+    window.__lenis = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -58,8 +62,28 @@ export default function App() {
 
     gsap.ticker.lagSmoothing(0);
 
+    // Global smooth anchor link handling via Lenis
+    const handleAnchorClick = (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      try {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          lenis.scrollTo(targetEl, { offset: -24, duration: 1.2 });
+        }
+      } catch {
+        // Invalid selector, let default action proceed
+      }
+    };
+    document.addEventListener('click', handleAnchorClick);
+
     return () => {
+      document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(tick);
+      delete window.__lenis;
       lenis.destroy();
     };
   }, []);
@@ -105,15 +129,12 @@ export default function App() {
         <GalleryLightbox />
 
         {/* 09. Learning Experiences (Items 07–09 + Site Links) */}
-        <LearningExperiences />
+        {/* <LearningExperiences /> */}
 
         {/* 10. Career Journey (Start As, Grow Into, Other Paths) */}
         <CareerPath onOpenCounselling={handleOpenCounselling} />
 
-        {/* 11. Life at ASET (Documented Experiences & Official Links) */}
-        <LifeAtAset />
-
-        {/* 12. Admissions Block (Chennai & Coimbatore Campuses + Counselling Form) */}
+        {/* 11. Admissions Block (Chennai & Coimbatore Campuses + Counselling Form) */}
         <AdmissionsBlock preselectedCourse={selectedCourseForModal} onSubmitLead={submitLead} />
 
         {/* 13. FAQ Accordion (11 Verbatim FAQs with Live Search Filter) */}

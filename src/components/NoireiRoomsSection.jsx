@@ -106,13 +106,15 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
       const tween = gsap.to(track, {
         x: getScrollAmount,
         ease: 'none',
+        force3D: true,
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: () => `+=${track.scrollWidth - window.innerWidth + 400}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.3,
+          anticipatePin: 1,
+          scrub: 0.18,
           invalidateOnRefresh: true
         }
       });

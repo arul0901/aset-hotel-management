@@ -7,7 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function StatsIntro() {
   const containerRef = useRef(null);
-  const [counts, setCounts] = useState({ stat0: 0, stat2: 0, stat3: 0 });
+  const stat0Ref = useRef(null);
+  const stat2Ref = useRef(null);
+  const stat3Ref = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -16,7 +18,6 @@ export default function StatsIntro() {
         start: 'top 75%',
         once: true,
         onEnter: () => {
-          // Count up animation for 100, 7 and 4
           const target0 = CONTENT.stats[0].value;
           const target2 = CONTENT.stats[2].value;
           const target3 = CONTENT.stats[3].value;
@@ -26,14 +27,12 @@ export default function StatsIntro() {
             v0: target0,
             v2: target2,
             v3: target3,
-            duration: 2,
+            duration: 1.4,
             ease: 'power2.out',
             onUpdate: () => {
-              setCounts({
-                stat0: Math.floor(obj.v0),
-                stat2: Math.floor(obj.v2),
-                stat3: Math.floor(obj.v3)
-              });
+              if (stat0Ref.current) stat0Ref.current.textContent = `${Math.floor(obj.v0)}%`;
+              if (stat2Ref.current) stat2Ref.current.textContent = String(Math.floor(obj.v2));
+              if (stat3Ref.current) stat3Ref.current.textContent = String(Math.floor(obj.v3));
             }
           });
         }
@@ -44,7 +43,7 @@ export default function StatsIntro() {
   }, []);
 
   return (
-    <section id="stats" ref={containerRef} className="py-24 sm:py-32 bg-white relative">
+    <section id="stats" ref={containerRef} className="py-24 sm:py-32 bg-white relative z-30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Two-Column Editorial Intro */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
@@ -69,6 +68,7 @@ export default function StatsIntro() {
               <img
                 src="/assets/images/intro-editorial.jpg"
                 alt="Hospitality Practical Learning Atmosphere"
+                decoding="async"
                 className="w-full h-[380px] sm:h-[440px] object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
@@ -88,8 +88,8 @@ export default function StatsIntro() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 py-8">
           {/* Stat 0: 100% Placement Support (Crimson Red) */}
           <div className="p-5 sm:p-6 rounded-sm bg-red-50/70 border border-red-200 shadow-2xs hover:shadow-md transition-all hover:-translate-y-0.5">
-            <div className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#DC2626] font-bold">
-              {counts.stat0}%
+            <div ref={stat0Ref} className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#DC2626] font-bold">
+              0%
             </div>
             <div className="text-xs font-mono uppercase tracking-wider text-[#111827] mt-2 font-bold">
               {CONTENT.stats[0].label}
@@ -109,10 +109,10 @@ export default function StatsIntro() {
             </div>
           </div>
 
-          {/* Stat 2: 7 Practical training labs (Ocean Blue) */}
+          {/* Stat 2: 6 Practical training labs (Ocean Blue) */}
           <div className="p-5 sm:p-6 rounded-sm bg-sky-50/70 border border-sky-200 shadow-2xs hover:shadow-md transition-all hover:-translate-y-0.5">
-            <div className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#0284C7] font-bold">
-              {counts.stat2}
+            <div ref={stat2Ref} className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#0284C7] font-bold">
+              0
             </div>
             <div className="text-xs font-mono uppercase tracking-wider text-[#111827] mt-2 font-bold">
               {CONTENT.stats[2].label}
@@ -121,8 +121,8 @@ export default function StatsIntro() {
 
           {/* Stat 3: 4 Hospitality programmes (Emerald Green) */}
           <div className="p-5 sm:p-6 rounded-sm bg-emerald-50/70 border border-emerald-200 shadow-2xs hover:shadow-md transition-all hover:-translate-y-0.5">
-            <div className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#16A34A] font-bold">
-              {counts.stat3}
+            <div ref={stat3Ref} className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#16A34A] font-bold">
+              0
             </div>
             <div className="text-xs font-mono uppercase tracking-wider text-[#111827] mt-2 font-bold">
               {CONTENT.stats[3].label}

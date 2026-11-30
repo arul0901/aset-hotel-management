@@ -23,12 +23,16 @@
     font-family: 'Inter', system-ui, sans-serif;
     color: #171D19;
     background-color: #ffffff;
-    scroll-behavior: smooth;
   }
 
   ::selection {
     background-color: #8A4938;
     color: #ffffff;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 }
 

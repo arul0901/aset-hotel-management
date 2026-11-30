@@ -17,17 +17,18 @@ export default function BrandMarquee() {
 
       {/* Infinite Horizontal Marquee */}
       <div className="relative w-full overflow-hidden mask-linear-gradient">
-        <div className="flex w-max animate-marquee space-x-8 sm:space-x-12 items-center">
+        <div className="flex w-max animate-marquee will-change-transform space-x-8 sm:space-x-12 items-center">
           {/* Repeat list for smooth loop */}
-          {[...brands, ...brands, ...brands].map((brand, idx) => (
+          {[...brands, ...brands].map((brand, idx) => (
             <div
               key={`${brand.name}-${idx}`}
-              className="flex items-center justify-center group px-6 py-4 rounded-sm bg-white border border-stone-200 shadow-2xs hover:border-[#8A4938] hover:shadow-xs transition-all duration-300 min-w-[150px] sm:min-w-[180px]"
+              className="flex items-center justify-center group px-6 py-4 rounded-sm bg-white border border-stone-200 shadow-2xs hover:border-[#8A4938] transition-colors duration-200 min-w-[150px] sm:min-w-[180px]"
             >
               <img
                 src={brand.file}
                 alt={brand.name}
-                className="h-9 sm:h-11 w-auto object-contain filter grayscale contrast-125 group-hover:filter-none group-hover:scale-105 transition-all duration-300"
+                decoding="async"
+                className="h-9 sm:h-11 w-auto object-contain grayscale contrast-125 group-hover:grayscale-0 transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
             </div>

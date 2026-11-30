@@ -18,6 +18,7 @@ const FACILITY_IMAGES = {
 
 export default function PinnedFacilities() {
   const [activeScene, setActiveScene] = useState(0);
+  const activeSceneRef = useRef(0);
   const containerRef = useRef(null);
   const detailsRef = useRef(null);
   const triggerRef = useRef(null);
@@ -44,6 +45,7 @@ export default function PinnedFacilities() {
   // Jump to specific scene & sync scroll position
   const goToScene = (newIdx) => {
     const targetIdx = Math.max(0, Math.min(newIdx, facilities.length - 1));
+    activeSceneRef.current = targetIdx;
     setActiveScene(targetIdx);
 
     // Text slide animation
@@ -59,7 +61,11 @@ export default function PinnedFacilities() {
     if (triggerRef.current) {
       const tr = triggerRef.current;
       const targetScroll = tr.start + (targetIdx / (facilities.length - 1)) * (tr.end - tr.start);
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(targetScroll);
+      } else {
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      }
     }
   };
 
@@ -91,7 +97,10 @@ export default function PinnedFacilities() {
             Math.floor(progress * facilities.length),
             facilities.length - 1
           );
-          setActiveScene(step);
+          if (activeSceneRef.current !== step) {
+            activeSceneRef.current = step;
+            setActiveScene(step);
+          }
         }
       });
 
