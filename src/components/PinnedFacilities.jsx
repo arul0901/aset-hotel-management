@@ -120,7 +120,7 @@ export default function PinnedFacilities() {
     <section
       id="practical-learning"
       ref={containerRef}
-      className="min-h-screen lg:h-screen pt-20 sm:pt-24 pb-4 sm:pb-6 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col justify-between"
+      className="py-12 sm:py-16 lg:py-0 lg:h-screen lg:pt-24 lg:pb-6 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col justify-between"
       aria-label="ASET Training Suite & Practical Labs"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
@@ -169,7 +169,7 @@ export default function PinnedFacilities() {
         {/* 3D Perspective Stage Showcase Card (Centrally sized, never cut off) */}
         <div
           ref={tiltStageRef}
-          className="stage-3d-card relative rounded-xl overflow-hidden border border-stone-300 bg-white shadow-3d-floating my-auto preserve-3d max-h-[415px] sm:max-h-[450px] flex-1 flex flex-col justify-center"
+          className="stage-3d-card relative rounded-xl overflow-hidden border border-stone-300 bg-white shadow-3d-floating my-auto preserve-3d lg:max-h-[450px] flex-1 flex flex-col justify-center"
         >
           {/* 3D Glare sheen */}
           <div ref={glareRef} className="sheen-overlay absolute -inset-full opacity-0 pointer-events-none z-30" />

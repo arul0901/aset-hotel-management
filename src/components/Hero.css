@@ -117,13 +117,40 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
-  .ah-hero { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 90px; }
-  .ah-title { font-size: clamp(1.7rem, 8vw, 2.4rem); }
-  .ah-card { justify-self: stretch; max-width: none; }
-  .ah-shade { background: linear-gradient(180deg, rgba(11,9,8,.72), rgba(11,9,8,.3)); }
-  .ah-rail { right: 14px; height: 150px; }
+  .ah-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 84px;
+    padding-bottom: 28px;
+    gap: 18px;
+    width: calc(100% - 28px);
+  }
+  .ah-eyebrow { font-size: 10px; line-height: 1.45; }
+  .ah-title { font-size: clamp(1.65rem, 7.2vw, 2.3rem); margin: 8px 0 8px; }
+  .ah-chips { font-size: 13px; margin-bottom: 6px; }
+  .ah-lead { font-size: 13px; line-height: 1.5; }
+  .ah-cta { margin-top: 14px; gap: 8px; }
+  .ah-btn { padding: 10px 18px; font-size: 13px; }
+  .ah-scroll { margin-top: 16px; font-size: 10px; }
+  .ah-card {
+    justify-self: stretch;
+    max-width: none;
+    padding: 16px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .ah-card h2 { font-size: 18px; }
+  .ah-card input, .ah-card select { padding: 10px 12px; font-size: 13px; }
+  .ah-card button { padding: 12px; font-size: 13px; }
+  .ah-shade { background: linear-gradient(180deg, rgba(11,9,8,.78), rgba(11,9,8,.35)); }
+  .ah-rail { right: 10px; height: 140px; }
   .ah-dot::after { display: none; }
-  .ah-cap { bottom: 6vh; left: 20px; right: 60px; }
+  .ah-cap { bottom: 76px; left: 16px; right: 38px; }
+  .ah-cap h3 { font-size: clamp(1.5rem, 6.5vw, 2.2rem); }
+  .ah-cap p { font-size: 13px; }
+  .ah-count { bottom: 68px; left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ah-word > span, .ah-cap p { transition: none; }

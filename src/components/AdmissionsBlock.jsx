@@ -41,25 +41,25 @@ export default function AdmissionsBlock({ preselectedCourse, onSubmitLead }) {
   const { badge, subheading, campuses, siteLinks } = CONTENT.admissions;
 
   return (
-    <section id="counselling" className="py-24 sm:py-32 bg-[#FAF8F5] border-t border-stone-200 relative">
+    <section id="counselling" className="py-12 sm:py-24 lg:py-32 bg-[#FAF8F5] border-t border-stone-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-xs font-mono tracking-[0.3em] text-[#DC2626] uppercase block mb-3 font-bold">
+        <div className="max-w-3xl mb-8 sm:mb-16">
+          <span className="text-[10px] sm:text-xs font-mono tracking-[0.25em] sm:tracking-[0.3em] text-[#DC2626] uppercase block mb-2 sm:mb-3 font-bold">
             {badge}
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#111827] font-normal leading-tight">
             Start your <span className="italic font-semibold text-aset-gradient">HOSPITALITY</span> journey with ASET.
           </h2>
-          <p className="text-sm sm:text-base text-stone-600 font-sans mt-4">
+          <p className="text-xs sm:text-base text-stone-600 font-sans mt-2.5 sm:mt-4">
             {subheading}
           </p>
         </div>
 
         {/* Form and Campus Cards Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
           {/* Left Column: The Central Counselling Form (id="counselling") */}
-          <div className="lg:col-span-7 bg-white border-t-4 border-t-[#DC2626] border border-stone-200 rounded-sm p-6 sm:p-10 shadow-lg">
+          <div className="lg:col-span-7 bg-white border-t-4 border-t-[#DC2626] border border-stone-200 rounded-sm p-4 sm:p-10 shadow-lg">
             <div className="mb-6">
               <span className="text-[10px] font-mono tracking-widest text-[#0284C7] uppercase block font-bold mb-1">
                 Admissions Call Back Request

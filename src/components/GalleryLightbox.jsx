@@ -173,15 +173,15 @@ export default function GalleryLightbox() {
   };
 
   return (
-    <section id="infrastructure" className="py-20 sm:py-28 bg-white border-t border-stone-200 relative z-30">
+    <section id="infrastructure" className="py-12 sm:py-20 lg:py-28 bg-white border-t border-stone-200 relative z-30">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8">
         {/* Clean Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 px-1">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-12 gap-2.5 sm:gap-4 px-1">
           <div>
-            <span className="text-[11px] font-mono tracking-[0.28em] text-[#8A4938] uppercase block mb-2 font-semibold">
+            <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.24em] sm:tracking-[0.28em] text-[#8A4938] uppercase block mb-1.5 sm:mb-2 font-semibold">
               Training Facilities (01–06)
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl text-[#171D19] font-normal leading-[1.08]">
+            <h2 className="font-serif text-2xl sm:text-5xl text-[#171D19] font-normal leading-[1.08]">
               CAMPUS INFRASTRUCTURE{' '}
               <span className="italic text-[#8A4938]">&amp; TRAINING LABS.</span>
             </h2>
@@ -228,7 +228,7 @@ export default function GalleryLightbox() {
           ))}
         </div>
 
-        {/* Mobile & Tablet Balanced Mosaic */}
+        {/* Mobile & Tablet Compact Balanced Mosaic */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:hidden gap-2">
           {ALL_ITEMS.map((item, idx) => (
             <button
@@ -237,7 +237,7 @@ export default function GalleryLightbox() {
               onClick={(e) => openItem(item.id, e)}
               aria-label={`Inspect ${item.name}`}
               className={`group relative w-full overflow-hidden bg-stone-100 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A4938] ${
-                idx % 5 === 0 ? 'col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5]' : 'aspect-[4/5]'
+                idx % 5 === 0 ? 'col-span-2 aspect-[16/9] sm:col-span-1 sm:aspect-[4/3]' : 'aspect-[4/3]'
               }`}
             >
               <img
@@ -248,9 +248,9 @@ export default function GalleryLightbox() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-              <span className="absolute bottom-2 left-2 right-2 inline-flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-sm bg-white/95 text-[#171D19] text-[11px] font-sans font-medium shadow-sm">
+              <span className="absolute bottom-1.5 left-1.5 right-1.5 inline-flex items-center justify-between gap-1 px-2 py-1 rounded-sm bg-white/95 text-[#171D19] text-[10px] sm:text-[11px] font-sans font-medium shadow-sm">
                 <span className="truncate">{item.name}</span>
-                <ArrowRight className="w-3 h-3 text-[#8A4938] shrink-0" />
+                <ArrowRight className="w-2.5 h-2.5 text-[#8A4938] shrink-0" />
               </span>
             </button>
           ))}
