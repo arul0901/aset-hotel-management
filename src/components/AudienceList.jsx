@@ -3,7 +3,7 @@ import { CONTENT } from '../data/hotelManagement.content';
 import { Check, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 
 export default function AudienceList() {
-  const { badge, headline, clusters } = CONTENT.whoIsThisFor;
+  const { headline, clusters } = CONTENT.whoIsThisFor;
   const [activeStatement, setActiveStatement] = useState(null);
   const [darkCardFocus, setDarkCardFocus] = useState(1);
 
@@ -17,11 +17,8 @@ export default function AudienceList() {
         {/* Editorial Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2 sm:gap-4">
           <div>
-            <span className="text-[10px] font-mono tracking-[0.26em] text-[#8A4938] uppercase block mb-1 font-semibold">
-              {badge}
-            </span>
-            <h2 className="font-serif text-[1.75rem] sm:text-3xl lg:text-[2.1rem] text-[#171714] font-normal leading-tight">
-              {headline}
+            <h2 className="font-serif text-[1.75rem] sm:text-3xl lg:text-[2.1rem] text-[#171714] font-semibold leading-tight">
+              Who Is This <span className="text-aset-gradient">{headline.replace('Who Is This ', '')}</span>
             </h2>
           </div>
           <p className="text-xs text-[#171714]/75 font-sans max-w-xs leading-relaxed">
@@ -35,9 +32,9 @@ export default function AudienceList() {
           {/* =====================================================
               ROW 1: Left Capsule Block (Terracotta) + Right CTA
           ===================================================== */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-center">
             {/* Left Rounded Block (~75% / 9 cols) */}
-            <div className="lg:col-span-9 bg-[#8A4938] text-[#F7F4EE] rounded-[22px] sm:rounded-[24px] overflow-hidden md:p-4 lg:p-5 shadow-md">
+            <div className="md:col-span-9 lg:col-span-9 bg-[#8A4938] text-[#F7F4EE] rounded-[22px] sm:rounded-[24px] overflow-hidden md:p-4 lg:p-5 shadow-md">
               <div className="grid grid-cols-1 md:grid-cols-12 md:gap-4 lg:gap-5 items-center">
                 {/* Photo: Bleed-top with gradient blend on Mobile, Framed on Tablet/Desktop */}
                 <div className="md:col-span-5">
@@ -103,7 +100,7 @@ export default function AudienceList() {
             </div>
 
             {/* Right Outside Callout */}
-            <div className="lg:col-span-3 flex flex-row lg:flex-col items-center justify-between lg:justify-center text-left lg:text-center px-1 lg:px-2 gap-3 lg:space-y-2">
+            <div className="md:col-span-3 lg:col-span-3 flex flex-row lg:flex-col items-center justify-between lg:justify-center text-left lg:text-center px-1 lg:px-2 gap-3 lg:space-y-2">
               <p className="font-sans text-[11px] font-medium text-[#171714]/80 leading-snug max-w-[205px]">
                 Explore degree &amp; diploma programmes for aspiring chefs.
               </p>
@@ -121,9 +118,9 @@ export default function AudienceList() {
           {/* =====================================================
               ROW 2: Left CTA + Right Capsule Block (Deep Charcoal)
           ===================================================== */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-5 items-center">
             {/* Left Outside Callout */}
-            <div className="lg:col-span-3 order-2 lg:order-1 flex flex-row lg:flex-col items-center justify-between lg:justify-center text-left lg:text-center px-1 lg:px-2 gap-3 lg:space-y-2">
+            <div className="md:col-span-3 lg:col-span-3 order-2 lg:order-1 flex flex-row lg:flex-col items-center justify-between lg:justify-center text-left lg:text-center px-1 lg:px-2 gap-3 lg:space-y-2">
               <p className="font-sans text-[11px] font-medium text-[#171714]/80 leading-snug max-w-[205px]">
                 See where global hospitality, resorts, and travel take you.
               </p>
@@ -138,7 +135,7 @@ export default function AudienceList() {
             </div>
 
             {/* Right Rounded Block (~75% / 9 cols) */}
-            <div className="lg:col-span-9 order-1 lg:order-2 bg-[#171714] text-[#F7F4EE] rounded-[22px] sm:rounded-[24px] overflow-hidden md:p-4 lg:p-5 shadow-md">
+            <div className="md:col-span-9 lg:col-span-9 order-1 lg:order-2 bg-[#171714] text-[#F7F4EE] rounded-[22px] sm:rounded-[24px] overflow-hidden md:p-4 lg:p-5 shadow-md">
               <div className="grid grid-cols-1 md:grid-cols-12 md:gap-4 lg:gap-5 items-center">
                 {/* Text, Cluster Items & Interactive Switcher */}
                 <div className="md:col-span-7 p-4 pt-1.5 md:p-0 space-y-2.5 text-left order-2 md:order-1">

@@ -38,18 +38,15 @@ export default function AdmissionsBlock({ preselectedCourse, onSubmitLead }) {
     }
   };
 
-  const { badge, subheading, campuses, siteLinks } = CONTENT.admissions;
+  const { subheading, campuses, siteLinks } = CONTENT.admissions;
 
   return (
     <section id="counselling" className="py-12 sm:py-24 lg:py-32 bg-[#FAF8F5] border-t border-stone-200 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-8 sm:mb-16">
-          <span className="text-[10px] sm:text-xs font-mono tracking-[0.25em] sm:tracking-[0.3em] text-[#DC2626] uppercase block mb-2 sm:mb-3 font-bold">
-            {badge}
-          </span>
-          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#111827] font-normal leading-tight">
-            Start your <span className="italic font-semibold text-aset-gradient">HOSPITALITY</span> journey with ASET.
+          <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#111827] font-semibold leading-tight">
+            Start your <span className="text-aset-gradient">HOSPITALITY</span> journey with ASET.
           </h2>
           <p className="text-xs sm:text-base text-stone-600 font-sans mt-2.5 sm:mt-4">
             {subheading}
@@ -57,14 +54,11 @@ export default function AdmissionsBlock({ preselectedCourse, onSubmitLead }) {
         </div>
 
         {/* Form and Campus Cards Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
           {/* Left Column: The Central Counselling Form (id="counselling") */}
-          <div className="lg:col-span-7 bg-white border-t-4 border-t-[#DC2626] border border-stone-200 rounded-sm p-4 sm:p-10 shadow-lg">
+          <div className="md:col-span-7 lg:col-span-7 bg-white border-t-4 border-t-[#DC2626] border border-stone-200 rounded-sm p-4 sm:p-10 shadow-lg">
             <div className="mb-6">
-              <span className="text-[10px] font-mono tracking-widest text-[#0284C7] uppercase block font-bold mb-1">
-                Admissions Call Back Request
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#111827]">
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#111827] font-semibold">
                 Get Free Counselling
               </h3>
               <p className="text-xs text-stone-600 font-sans mt-1">
@@ -200,7 +194,7 @@ export default function AdmissionsBlock({ preselectedCourse, onSubmitLead }) {
           </div>
 
           {/* Right Column: Two Campus Cards with Google Maps links */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="md:col-span-5 lg:col-span-5 space-y-6">
             {campuses.map((camp) => (
               <div
                 key={camp.name}

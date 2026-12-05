@@ -3,10 +3,10 @@ import { CONTENT } from '../data/hotelManagement.content';
 import { Check, ExternalLink, ChevronDown } from 'lucide-react';
 
 const PROG_IMAGES = [
-  '/assets/images/prog-bsc.jpg',
-  '/assets/images/prog-lateral.jpg',
-  '/assets/images/lab-frontoffice.jpg',
-  '/assets/images/prog-diploma.jpg'
+  '/assets/hotel-management/hm-9.webp',
+  '/assets/hotel-management/hm-10.webp',
+  '/assets/hotel-management/hm-11.webp',
+  '/assets/hotel-management/hm-12.webp'
 ];
 
 const PROG_THEMES = [
@@ -49,11 +49,8 @@ export default function ProgrammeExplorer({ onOpenCounselling }) {
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         {/* Compact Responsive Header */}
         <div className="max-w-3xl mb-8 sm:mb-12">
-          <span className="text-[10px] sm:text-xs font-mono tracking-[0.24em] sm:tracking-[0.3em] text-[#0284C7] uppercase block mb-2 font-bold leading-relaxed">
-            {CONTENT.programmes.badge} · {CONTENT.programmes.department}
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111827] font-normal leading-tight">
-            {CONTENT.programmes.headline}
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#111827] font-semibold leading-tight">
+            Hotel Management <span className="text-aset-gradient">Programmes We Offer</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 font-sans mt-2.5 sm:mt-3 leading-relaxed">
             Undergraduate degrees, lateral diploma upgrades, postgraduate leadership, and autonomous aviation diplomas accredited for global hospitality careers.

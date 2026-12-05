@@ -18,11 +18,8 @@ export default function RevealFooter({ onOpenCounselling }) {
       {/* Editorial closing banner */}
       <div className="py-10 sm:py-24 border-b border-stone-200 text-center relative bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] sm:tracking-[0.35em] text-[#8A4938] uppercase block mb-2 sm:mb-3 font-semibold">
-            Department of Hotel Management &amp; Culinary Arts
-          </span>
-          <h2 className="font-serif text-2xl sm:text-6xl lg:text-7xl text-[#171D19] font-normal leading-tight tracking-tight mb-3 sm:mb-4">
-            {closingHeading}
+          <h2 className="font-serif text-2xl sm:text-6xl lg:text-7xl text-[#171D19] font-semibold leading-tight tracking-tight mb-3 sm:mb-4">
+            <span className="text-aset-gradient">{closingHeading}</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto font-sans mb-6 sm:mb-8">
             {closingSubheading}

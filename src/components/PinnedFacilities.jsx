@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CONTENT } from '../data/hotelManagement.content';
-import { Sparkles, ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useTilt3D } from '../hooks/useTilt3D';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,12 +8,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const FACILITY_IMAGES = {
-  '01': '/assets/images/indian-chef-curry.jpg',
-  '02': '/assets/images/indian-sweets-bakery.jpg',
-  '03': '/assets/images/indian-thali-dining.jpg',
-  '04': '/assets/images/indian-hotel-lobby.jpg',
-  '05': '/assets/images/indian-palace-suite.jpg',
-  '06': '/assets/images/lab-technology.jpg'
+  '01': '/assets/hotel-management/hm-13.webp',
+  '02': '/assets/hotel-management/hm-14.webp',
+  '03': '/assets/hotel-management/hm-15.webp',
+  '04': '/assets/hotel-management/hm-16.webp',
+  '05': '/assets/hotel-management/hm-17.webp',
+  '06': '/assets/hotel-management/hm-18.webp'
+};
+
+const FACILITY_FOCUS = {
+  '01': ['Chettinad & Mughlai', 'Tandoor techniques', 'Continental cuisine'],
+  '02': ['Indian mithai', 'Artisan breads', 'French patisserie'],
+  '03': ['Silver thali service', 'Tableside service', 'Mock bar mixology'],
+  '04': ['Guest reception', 'Opera PMS', 'Concierge service'],
+  '05': ['Suite styling', 'Room management', 'Hotel hygiene'],
+  '06': ['Food safety', 'Hotel ERP', 'Restaurant POS']
 };
 
 export default function PinnedFacilities() {
@@ -25,6 +34,7 @@ export default function PinnedFacilities() {
 
   const facilities = CONTENT.practical.facilities; // 01 to 06
   const current = facilities[activeScene] || facilities[0];
+  const nextFacility = facilities[(activeScene + 1) % facilities.length];
 
   // 3D Tilt hook for the practical stage card
   const { elementRef: tiltStageRef, glareRef } = useTilt3D({
@@ -120,32 +130,23 @@ export default function PinnedFacilities() {
     <section
       id="practical-learning"
       ref={containerRef}
-      className="py-12 sm:py-16 lg:py-0 lg:h-screen lg:pt-24 lg:pb-6 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col justify-between"
+      className="py-8 sm:py-10 lg:py-0 lg:h-screen lg:pt-20 lg:pb-5 bg-[#FAF8F5] border-t border-stone-200 relative overflow-hidden perspective-1200 flex flex-col"
       aria-label="ASET Training Suite & Practical Labs"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col gap-4 lg:min-h-0">
         
         {/* Compact Header (Always fully visible below fixed navbar) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-3 gap-2 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#8A4938] uppercase font-semibold">
-              <Sparkles className="w-3 h-3 text-[#8A4938]" />
-              <span>{CONTENT.practical.badge}</span>
-            </div>
-            <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#171D19] font-normal leading-tight">
+            <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl text-[#171D19] font-semibold leading-tight">
               {CONTENT.practical.subheading.split('.')[0]}.{' '}
-              <span className="italic text-[#8A4938]">
+              <span className="text-aset-gradient">
                 {CONTENT.practical.subheading.split('.')[1] || 'COUNTLESS POSSIBILITIES.'}
               </span>
             </h2>
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Live Progress Pill */}
-            <span className="px-2.5 py-0.5 bg-stone-200/80 rounded-full font-mono text-[10px] sm:text-[11px] text-[#8A4938] font-semibold tracking-wider border border-stone-300/60">
-              Facility {current.id} of 06 · {progressPercent}%
-            </span>
-
             {/* Prev / Next Controls */}
             <div className="flex items-center gap-1">
               <button
@@ -169,15 +170,15 @@ export default function PinnedFacilities() {
         {/* 3D Perspective Stage Showcase Card (Centrally sized, never cut off) */}
         <div
           ref={tiltStageRef}
-          className="stage-3d-card relative rounded-xl overflow-hidden border border-stone-300 bg-white shadow-3d-floating my-auto preserve-3d lg:max-h-[450px] flex-1 flex flex-col justify-center"
+          className="stage-3d-card relative rounded-xl overflow-hidden border border-stone-300 bg-white shadow-3d-floating preserve-3d lg:flex-1 lg:min-h-0 flex flex-col justify-center"
         >
           {/* 3D Glare sheen */}
           <div ref={glareRef} className="sheen-overlay absolute -inset-full opacity-0 pointer-events-none z-30" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 h-full min-h-[306px] sm:min-h-[360px] lg:min-h-[396px] preserve-3d">
+          <div className="grid grid-cols-1 md:grid-cols-12 h-full min-h-[306px] sm:min-h-[360px] lg:min-h-[396px] preserve-3d">
             
             {/* LEFT: Stacked Images with 60fps Smooth Crossfade */}
-            <div className="lg:col-span-7 relative overflow-hidden bg-stone-900 preserve-3d min-h-[200px] sm:min-h-[280px] lg:min-h-full">
+            <div className="md:col-span-7 relative overflow-hidden bg-stone-900 preserve-3d min-h-[200px] sm:min-h-[280px] lg:min-h-full">
               {facilities.map((fac, idx) => (
                 <div
                   key={fac.id}
@@ -195,23 +196,15 @@ export default function PinnedFacilities() {
 
               {/* Gradient Vignette for Badge Legibility */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none z-20" />
-
-              {/* Top Corner Floating Badge */}
-              <div className="absolute top-3 left-3 z-20">
-                <span className="px-2.5 py-0.5 bg-white/95 backdrop-blur-md border border-stone-200 text-[#8A4938] font-mono text-[10px] uppercase tracking-widest font-semibold rounded-sm shadow-sm">
-                  Facility {current.id} of 06
-                </span>
-              </div>
             </div>
 
             {/* RIGHT: Content Details with Live Animated Text */}
-            <div className="lg:col-span-5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between bg-white preserve-3d">
+            <div className="md:col-span-5 p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-3 bg-white preserve-3d">
               <div ref={detailsRef} className="space-y-2 sm:space-y-2.5">
-                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-[#8A4938] block font-semibold">
-                  ASET Training Suite
-                </span>
-                
-                <h3 className="font-serif text-lg sm:text-2xl lg:text-3xl text-[#171D19] font-normal leading-snug">
+                <p className="text-[10px] font-mono font-semibold tracking-[0.2em] uppercase text-[#8A4938]">
+                  Practical learning / {current.id}
+                </p>
+                <h3 className="font-serif text-lg sm:text-2xl lg:text-3xl text-[#171D19] font-semibold leading-snug">
                   {current.name}
                 </h3>
                 
@@ -231,8 +224,36 @@ export default function PinnedFacilities() {
                 </div>
               </div>
 
+              <div className="hidden lg:block rounded-xl border border-[#e8ded4] bg-[#FAF8F5] p-4">
+                <p className="mb-3 text-[10px] font-mono font-semibold tracking-[0.16em] uppercase text-[#8A4938]">
+                  What you explore
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {FACILITY_FOCUS[current.id].map((focus, idx) => (
+                    <div key={focus} className="min-w-0 border-l-2 border-[#B99A6B] pl-2">
+                      <span className="block text-[10px] font-mono text-stone-500">0{idx + 1}</span>
+                      <span className="block text-xs leading-snug font-medium text-[#171D19]">{focus}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                className="hidden lg:flex items-center gap-3 rounded-lg border border-stone-200 p-2 text-left hover:border-[#8A4938] hover:bg-[#FAF8F5] transition-colors"
+                aria-label={`Explore next: ${nextFacility.name}`}
+              >
+                <img src={FACILITY_IMAGES[nextFacility.id]} alt="" className="h-14 w-20 shrink-0 rounded-md object-cover" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-mono uppercase tracking-widest text-[#8A4938]">Up next / {nextFacility.id}</span>
+                  <span className="block truncate text-sm font-medium text-[#171D19]">{nextFacility.name}</span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#8A4938]" aria-hidden="true" />
+              </button>
+
               {/* Live Synchronized Progress bar */}
-              <div className="pt-3 space-y-1 shrink-0">
+              <div className="space-y-1 shrink-0">
                 <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-stone-500">
                   <span>Scene {current.id} of 06</span>
                   <span className="line-clamp-1">{current.name}</span>
@@ -251,7 +272,7 @@ export default function PinnedFacilities() {
         </div>
 
         {/* Thumbnail Selector Strip (01 to 06) (Always fully visible at the bottom) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2 shrink-0 mt-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2 shrink-0">
           {facilities.map((fac, idx) => {
             const isCur = idx === activeScene;
             return (

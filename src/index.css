@@ -1,7 +1,165 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Suisse Int'l Book";
+  src: url('/fonts/SuisseIntl-Book.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/SuisseIntl-Book.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-Regular.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url('/fonts/SuisseIntl-Book.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-Regular.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Medium (500) */
+@font-face {
+  font-family: "Suisse Int'l Book";
+  src: url('/fonts/SuisseIntl-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/SuisseIntl-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url('/fonts/SuisseIntl-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SemiBold (600) */
+@font-face {
+  font-family: "Suisse Int'l Book";
+  src: url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bold (700) */
+@font-face {
+  font-family: "Suisse Int'l Book";
+  src: url('/fonts/SuisseIntl-Bold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Suisse Int'l";
+  src: url('/fonts/SuisseIntl-Bold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url('/fonts/SuisseIntl-Bold.woff2') format('woff2'),
+       url('/fonts/SuisseIntl-SemiBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Unified Suisse Int'l typography mapping */
+  --font-sans: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-title: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-paragraph: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Aliases pointing directly to Suisse Int'l Book */
+  --font-manrope: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-newgrotesk: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-neuemontreal: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-inter: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-sf: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-lausanne: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-roobert: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-monument: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-season: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-editorial: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+  --font-baskerville: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+}
+
 @layer base {
   :root {
+    --font-sans: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-title: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-heading: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-paragraph: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --font-manrope: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-newgrotesk: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-neuemontreal: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-inter: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-sf: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-lausanne: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-roobert: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-monument: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-season: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-editorial: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+    --font-baskerville: "Suisse Int'l Book", "Suisse Int'l", sans-serif;
+
     --color-bg-white: #ffffff;
     --color-bg-ivory: #FAF8F5;
     --color-bg-subtle: #F4F1EA;
@@ -20,9 +178,21 @@
 
   html {
     font-size: 90%; /* Scale all rem-based typography, spacing, padding, margins, and widths by 10% */
-    font-family: 'Inter', system-ui, sans-serif;
+    scroll-padding-top: 84px;
+    font-family: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     color: #171D19;
     background-color: #ffffff;
+  }
+
+  body {
+    font-family: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    background-color: #faf8f5;
+    color: #1c1917;
+    overflow-x: hidden;
   }
 
   ::selection {
@@ -38,19 +208,25 @@
 
 /* Custom Typography Utilities */
 .font-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif);
 }
 
 .font-display {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: var(--font-display);
 }
 
 .font-sans {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 500;
 }
 
 .font-mono {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.font-light {
+  font-weight: 400;
 }
 
 /* 3D Transform & Perspective Utilities */
@@ -148,7 +324,7 @@
 .editorial-watermark {
   user-select: none;
   pointer-events: none;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif);
   color: rgba(23, 29, 25, 0.03);
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -159,11 +335,17 @@
   background: linear-gradient(90deg, #DC2626 0%, #D97706 33%, #0284C7 66%, #16A34A 100%);
 }
 
-.text-aset-gradient {
-  background: linear-gradient(125deg, #DC2626 0%, #D97706 50%, #0284C7 100%);
+.text-aset-gradient,
+.text-gradient-title {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 45%, #e1144b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Increase all Lucide UI icons by 10% across the site */
+svg.lucide {
+  zoom: 1.1;
 }
 
 .border-aset-glow {

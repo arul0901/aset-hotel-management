@@ -2,12 +2,23 @@ import React, { useState, useEffect, useRef } from 'react';
 import { CONTENT } from '../data/hotelManagement.content';
 import { Menu, X, Phone, ChevronDown, ArrowUpRight, GraduationCap } from 'lucide-react';
 
-export default function Navbar({ onOpenCounselling }) {
+export default function Navbar({ onOpenCounselling, currentPath = '/', onNavigate }) {
   const [inDarkHero, setInDarkHero] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [deptDropdownOpen, setDeptDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  const isLogistics = currentPath === '/logistics-shipping' || currentPath === '/logistics';
+
+  const handleLinkClick = (e, href) => {
+    if (href && href.startsWith('/') && onNavigate) {
+      e.preventDefault();
+      setDeptDropdownOpen(false);
+      setMobileMenuOpen(false);
+      onNavigate(href);
+    }
+  };
 
   useEffect(() => {
     // Track scroll state refs to avoid re-renders when values haven't changed
@@ -21,8 +32,8 @@ export default function Navbar({ onOpenCounselling }) {
       requestAnimationFrame(() => {
         ticking = false;
         const nowScrolled = window.scrollY > 24;
-        const journeyEl = document.getElementById('journey');
-        const nowInDark = journeyEl ? journeyEl.getBoundingClientRect().bottom > 90 : false;
+        const heroEl = document.getElementById('journey') || document.getElementById('logistics');
+        const nowInDark = heroEl ? heroEl.getBoundingClientRect().bottom > 90 : false;
 
         if (nowScrolled !== prevScrolled) {
           prevScrolled = nowScrolled;
@@ -37,7 +48,7 @@ export default function Navbar({ onOpenCounselling }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [currentPath]);
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -79,7 +90,11 @@ export default function Navbar({ onOpenCounselling }) {
       >
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-2">
           {/* Brand Lockup */}
-          <a href="#journey" className="flex items-center gap-3 group shrink-0">
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="flex items-center gap-3 group shrink-0"
+          >
             <div
               className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors duration-300 ${
                 inDarkHero
@@ -108,7 +123,7 @@ export default function Navbar({ onOpenCounselling }) {
                   inDarkHero ? 'text-[#B99A6B]' : 'text-[#8A4938]'
                 }`}
               >
-                Hotel Management
+                {isLogistics ? 'Logistics & Shipping' : 'Hotel Management'}
               </span>
             </div>
           </a>
@@ -168,41 +183,59 @@ export default function Navbar({ onOpenCounselling }) {
                           <span>Academic Schools</span>
                         </div>
                         <div className="mt-1 space-y-0.5">
-                          {link.subLinks.map((sub, idx) => (
-                            <a
-                              key={sub.name}
-                              href={sub.href}
-                              onClick={() => setDeptDropdownOpen(false)}
-                              className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-sans transition-colors ${
-                                idx === 0
-                                  ? inDarkHero
-                                    ? 'bg-[#d4142c]/15 text-white font-semibold'
-                                    : 'bg-red-50 text-[#d4142c] font-semibold'
-                                  : inDarkHero
-                                    ? 'text-[#F3EFE6]/85 hover:bg-white/8 hover:text-white'
-                                    : 'text-stone-700 hover:bg-stone-100 hover:text-[#171D19]'
-                              }`}
-                            >
-                              <span>{sub.name}</span>
-                              {idx === 0 && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#d4142c]" />
-                              )}
-                            </a>
-                          ))}
+                          {link.subLinks.map((sub) => {
+                            const isActiveSub =
+                              (sub.href === '/' && !isLogistics) ||
+                              (sub.href === '/logistics-shipping' && isLogistics);
+                            return (
+                              <a
+                                key={sub.name}
+                                href={sub.href}
+                                onClick={(e) => {
+                                  if (sub.href.startsWith('/')) {
+                                    handleLinkClick(e, sub.href);
+                                  } else {
+                                    setDeptDropdownOpen(false);
+                                  }
+                                }}
+                                className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-sans transition-colors ${
+                                  isActiveSub
+                                    ? inDarkHero
+                                      ? 'bg-[#d4142c]/15 text-white font-semibold'
+                                      : 'bg-red-50 text-[#d4142c] font-semibold'
+                                    : inDarkHero
+                                      ? 'text-[#F3EFE6]/85 hover:bg-white/8 hover:text-white'
+                                      : 'text-stone-700 hover:bg-stone-100 hover:text-[#171D19]'
+                                }`}
+                              >
+                                <span>{sub.name}</span>
+                                {isActiveSub && (
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#d4142c]" />
+                                )}
+                              </a>
+                            );
+                          })}
                         </div>
                       </div>
                     </div>
                   );
                 }
 
+                const isActiveLink = link.href === '/logistics-shipping' && isLogistics;
+
                 return (
                   <a
                     key={link.name}
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className={`px-3 py-1.5 rounded-full transition-colors ${
-                      inDarkHero
-                        ? 'text-[#F3EFE6]/85 hover:text-white hover:bg-white/8'
-                        : 'text-[#171D19]/85 hover:text-[#171D19] hover:bg-stone-100'
+                      isActiveLink
+                        ? inDarkHero
+                          ? 'bg-[#d4142c]/25 text-white font-semibold border border-[#d4142c]/50'
+                          : 'bg-red-50 text-[#d4142c] font-semibold border border-red-200'
+                        : inDarkHero
+                          ? 'text-[#F3EFE6]/85 hover:text-white hover:bg-white/8'
+                          : 'text-[#171D19]/85 hover:text-[#171D19] hover:bg-stone-100'
                     }`}
                   >
                     {link.name}
@@ -277,7 +310,13 @@ export default function Navbar({ onOpenCounselling }) {
                         <a
                           key={sub.name}
                           href={sub.href}
-                          onClick={() => setMobileMenuOpen(false)}
+                          onClick={(e) => {
+                            if (sub.href.startsWith('/')) {
+                              handleLinkClick(e, sub.href);
+                            } else {
+                              setMobileMenuOpen(false);
+                            }
+                          }}
                           className="block text-base font-serif text-[#F3EFE6]/90 hover:text-[#B99A6B] py-0.5"
                         >
                           {sub.name}
@@ -288,7 +327,13 @@ export default function Navbar({ onOpenCounselling }) {
                 ) : (
                   <a
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      if (link.href.startsWith('/')) {
+                        handleLinkClick(e, link.href);
+                      } else {
+                        setMobileMenuOpen(false);
+                      }
+                    }}
                     className="text-2xl font-serif text-[#F3EFE6] hover:text-[#B99A6B] transition-colors block py-1"
                   >
                     {link.name}

@@ -1,5 +1,19 @@
 # React + Vite
 
+## Hero form CAPTCHA
+
+The hotel-management hero form uses the Google reCAPTCHA v2 checkbox. Local
+development uses Google's public test site key by default. Set a real
+`VITE_RECAPTCHA_SITE_KEY` for production and `VITE_COUNSELLING_WEBHOOK_URL` in
+`.env` (see `.env.example`), then restart Vite. The form stays disabled without
+a lead endpoint; production also requires a real site key. Google's test key
+always passes challenges and does not provide bot protection.
+
+The endpoint receives `captchaToken` with the lead. It must verify that token
+server-side with Google's `siteverify` API and the private secret, reject failed
+or expired tokens, and only then accept the lead. Never expose the private
+secret in a `VITE_` variable or client-side code.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

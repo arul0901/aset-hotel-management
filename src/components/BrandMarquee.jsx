@@ -2,16 +2,13 @@ import React from 'react';
 import { CONTENT } from '../data/hotelManagement.content';
 
 export default function BrandMarquee() {
-  const { heading, subheading, footnote, brands } = CONTENT.brandStrip;
+  const { heading, footnote, brands } = CONTENT.brandStrip;
 
   return (
     <section id="brand-marquee" className="relative z-30 py-8 sm:py-14 bg-[#FAF8F5] border-y border-stone-200 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-8 text-center">
-        <p className="text-[10px] sm:text-[11px] font-mono tracking-[0.24em] sm:tracking-[0.3em] text-[#DC2626] uppercase mb-1 font-bold">
-          {subheading}
-        </p>
-        <h2 className="font-serif text-xl sm:text-3xl text-[#111827] tracking-tight">
-          {heading}
+        <h2 className="font-serif text-xl sm:text-3xl text-[#111827] tracking-tight font-semibold">
+          The world our <span className="text-aset-gradient">{heading.replace('The world our ', '')}</span>
         </h2>
       </div>
 

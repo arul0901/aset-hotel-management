@@ -32,11 +32,15 @@ export async function submitLead(payload) {
     email: (payload.email || '').trim(),
     course: payload.course || 'B.Sc. Catering & Hotel Administration',
     campus: payload.campus || 'Chennai',
+    ...(payload.captchaToken ? { captchaToken: payload.captchaToken } : {}),
     source: payload.source || 'website',
     submittedAt: new Date().toISOString(),
   };
 
   const webhook = import.meta.env.VITE_COUNSELLING_WEBHOOK_URL;
+  if (payload.captchaToken && !webhook) {
+    throw new Error('Admissions form is not connected yet. Please call admissions to enquire.');
+  }
   if (webhook) {
     const res = await fetch(webhook, {
       method: 'POST',

@@ -23,11 +23,8 @@ export default function FaqAccordion() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-7 sm:mb-12">
-          <span className="text-[10px] sm:text-xs font-mono tracking-[0.25em] sm:tracking-[0.3em] text-[#8A4938] uppercase block mb-2 sm:mb-3 font-semibold">
-            Everything you need to know.
-          </span>
-          <h2 className="font-serif text-2xl sm:text-5xl text-[#171D19] font-normal leading-tight">
-            Frequently Asked Questions
+          <h2 className="font-serif text-2xl sm:text-5xl text-[#171D19] font-semibold leading-tight">
+            Frequently Asked <span className="text-aset-gradient">Questions</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600 max-w-lg mx-auto font-sans mt-2 sm:mt-3">
             All verified facts regarding hotel management courses, durations, lateral entry, facilities, and placements at ASET College.

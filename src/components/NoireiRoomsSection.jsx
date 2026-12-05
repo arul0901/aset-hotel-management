@@ -14,7 +14,7 @@ const ROOMS_DATA = [
     subtitle: 'Opera PMS & Royal Protocol',
     rate: '5-Star Luxury Living Lab',
     desc: 'VIP guest protocol, traditional Aarti and floral welcoming ceremony, silk drapery styling, and Opera PMS reservation management modeled after premier luxury hotels in Chennai and across India.',
-    image: '/assets/images/indian-palace-suite.jpg',
+    image: '/assets/hotel-management/hm-19.webp',
     alt: 'The Grand Chola Presidential Suite Simulation at ASET College'
   },
   {
@@ -25,7 +25,7 @@ const ROOMS_DATA = [
     subtitle: 'Resort Operations & Butler Care',
     rate: 'Eco-Resort Protocol Lab',
     desc: 'Private pool villa hospitality, authentic Ayurvedic wellness retreat management, teakwood housekeeping aesthetics, and South Indian luxury resort guest handling.',
-    image: '/assets/images/indian-heritage-villa.jpg',
+    image: '/assets/hotel-management/hm-20.webp',
     alt: 'Kerala Backwaters Heritage Villa Simulation at ASET College'
   },
   {
@@ -36,7 +36,7 @@ const ROOMS_DATA = [
     subtitle: 'Awadhi, Chettinad & Tandoor Craft',
     rate: 'Commercial Indian Kitchen',
     desc: 'Clay tandoor oven mastery, slow-cooked Awadhi dum biryani, Chettinad spice blending, coastal seafood curation, and high-volume commercial Indian banquet cookery.',
-    image: '/assets/images/indian-chef-curry.jpg',
+    image: '/assets/hotel-management/hm-21.webp',
     alt: 'Royal Dum Pukht and Tandoor Kitchen at ASET College'
   },
   {
@@ -47,7 +47,7 @@ const ROOMS_DATA = [
     subtitle: 'Halwai Craft & Modern Patisserie',
     rate: 'Artisan Confectionery Studio',
     desc: 'Traditional ghee confections, Mysore Pak, silver-leaf craftsmanship, slow-fermented artisan breads, and fusion Indian desserts trained by master Halwais and pastry chefs.',
-    image: '/assets/images/indian-sweets-bakery.jpg',
+    image: '/assets/hotel-management/hm-22.webp',
     alt: 'Indian Mithai and Bakery Studio at ASET College'
   },
   {
@@ -58,7 +58,7 @@ const ROOMS_DATA = [
     subtitle: 'Silver Service & Mock Bar Mixology',
     rate: '40-Cover Live Restaurant',
     desc: 'Traditional Indian silver thali service, tableside flambé craft, South Indian filter coffee ceremony, and non-alcoholic mocktail mixology in an authentic fine-dining simulation.',
-    image: '/assets/images/indian-thali-dining.jpg',
+    image: '/assets/hotel-management/hm-23.webp',
     alt: 'Darbar Fine Dining and Royal Thali Restaurant at ASET College'
   },
   {
@@ -69,7 +69,7 @@ const ROOMS_DATA = [
     subtitle: 'Aviation & Maritime Hospitality',
     rate: 'Autonomous Diploma Lab',
     desc: 'Air India and premier airline passenger service protocols, international maritime steward standards, first-class galley management, and global passenger relations.',
-    image: '/assets/images/career-cruise.jpg',
+    image: '/assets/hotel-management/hm-24.webp',
     alt: 'First-Class Aviation Cabin and Cruise Hospitality at ASET College'
   }
 ];
@@ -168,15 +168,8 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
         
         {/* Phone Header matching reference */}
         <div className="mb-6 space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="w-6 h-[1.5px] bg-[#B99A6B]" aria-hidden="true" />
-            <span className="text-[10px] font-mono tracking-[0.25em] text-[#B99A6B] uppercase font-semibold">
-              02 · ROYAL INDIAN HOSPITALITY &amp; SUITES
-            </span>
-          </div>
-
-          <h2 className="font-serif text-2xl sm:text-3xl text-white font-light tracking-tight leading-tight">
-            Rooms, suites &amp; villas
+          <h2 className="font-serif text-2xl sm:text-3xl text-white font-semibold tracking-tight leading-tight">
+            Rooms, <span className="text-aset-gradient">suites &amp; villas</span>
           </h2>
 
           <p className="text-xs sm:text-sm text-stone-300 font-sans font-light leading-relaxed max-w-xl">
@@ -217,19 +210,8 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent pointer-events-none" />
 
-              {/* Top Badge */}
-              <div className="absolute top-3 left-3 z-10">
-                <span className="px-2.5 py-0.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[9px] font-mono text-white tracking-widest uppercase">
-                  {room.num} / 06
-                </span>
-              </div>
-
               {/* Bottom Details */}
               <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col items-start gap-1.5 z-10">
-                <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-[#B99A6B] font-semibold">
-                  {room.rate}
-                </span>
-
                 <h3 className="font-serif text-lg sm:text-xl text-white font-light leading-snug">
                   {room.title}
                 </h3>
@@ -279,15 +261,8 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
           {/* 1. Header Panel (Sticky Left Anchor) */}
           <div className="w-[380px] xl:w-[420px] shrink-0 flex flex-col justify-between h-[460px] p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span className="w-8 h-[1.5px] bg-[#B99A6B]" aria-hidden="true" />
-                <span className="text-[10px] font-mono tracking-[0.25em] text-[#B99A6B] uppercase font-semibold">
-                  02 · ROYAL INDIAN HOSPITALITY &amp; SUITES
-                </span>
-              </div>
-
-              <h2 className="font-serif text-3xl xl:text-4xl text-white font-light tracking-tight leading-tight mb-4">
-                Rooms, suites &amp; villas
+              <h2 className="font-serif text-3xl xl:text-4xl text-white font-semibold tracking-tight leading-tight mb-4">
+                Rooms, <span className="text-aset-gradient">suites &amp; villas</span>
               </h2>
 
               <p className="text-sm text-stone-300 font-sans font-light leading-relaxed mb-6">
@@ -334,22 +309,8 @@ export default function NoireiRoomsSection({ onOpenCounselling }) {
                 aria-hidden="true" 
               />
 
-              {/* Top Corner Pill Badge */}
-              <div className="absolute top-4 left-4 z-10 flex items-center justify-between right-4">
-                <span className="px-3 py-1 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[10px] font-mono text-white tracking-widest uppercase">
-                  {room.num} / 06
-                </span>
-                <span className="text-[10px] font-mono text-[#B99A6B] tracking-wider uppercase bg-black/50 px-2 py-0.5 rounded">
-                  {room.subtitle}
-                </span>
-              </div>
-
               {/* Bottom Overlay Content */}
               <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col items-start gap-2 z-10">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#B99A6B] font-semibold">
-                  {room.rate}
-                </span>
-
                 <h3 className="font-serif text-xl xl:text-2xl text-white font-light leading-snug">
                   {room.title}
                 </h3>

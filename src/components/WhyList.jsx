@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CONTENT } from '../data/hotelManagement.content';
-import { ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronRight, ArrowRight } from 'lucide-react';
 import { useTilt3D } from '../hooks/useTilt3D';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,6 +14,9 @@ export default function WhyList({ onOpenCounselling }) {
   const imageStageRef = useRef(null);
   const captionRef = useRef(null);
   const triggerRef = useRef(null);
+  const mobileListRef = useRef(null);
+  const swipeStartRef = useRef(null);
+  const lastBoxSwipeRef = useRef(0);
 
   const pillars = CONTENT.whyAset.eightPillars || CONTENT.whyAset.items.slice(0, 8);
   const currentPillar = pillars[activeIndex] || pillars[0];
@@ -28,7 +31,7 @@ export default function WhyList({ onOpenCounselling }) {
 
   // Handle selection (Hover or Click)
   const handleSelect = (index, shouldSyncScroll = false) => {
-    if (index === activeIndex) return;
+    if (index === activeIndexRef.current) return;
     activeIndexRef.current = index;
     setActiveIndex(index);
 
@@ -51,6 +54,43 @@ export default function WhyList({ onOpenCounselling }) {
         window.scrollTo({ top: targetScroll, behavior: 'smooth' });
       }
     }
+  };
+
+  const scrollMobileCardIntoView = (index) => {
+    const list = mobileListRef.current;
+    const card = list?.children[index];
+    if (!list || !card) return;
+    list.scrollTo({
+      left: card.offsetLeft - list.offsetLeft - (list.clientWidth - card.clientWidth) / 2,
+      behavior: 'auto'
+    });
+  };
+
+  const handleMobileListScroll = (event) => {
+    if (window.innerWidth >= 1024) return;
+    const list = event.currentTarget;
+    const center = list.getBoundingClientRect().left + list.clientWidth / 2;
+    const cards = [...list.children];
+    const closestIndex = cards.reduce((closest, card, index) => {
+      const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2;
+      const closestCard = cards[closest];
+      const closestCenter = closestCard.getBoundingClientRect().left + closestCard.clientWidth / 2;
+      return Math.abs(cardCenter - center) < Math.abs(closestCenter - center) ? index : closest;
+    }, 0);
+    if (closestIndex !== activeIndexRef.current) handleSelect(closestIndex);
+  };
+
+  const handleSwipeEnd = (endX, endY, fromBox = false) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || window.innerWidth >= 1024) return;
+    const deltaX = endX - start.x;
+    const deltaY = endY - start.y;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+    if (fromBox) lastBoxSwipeRef.current = performance.now();
+    const nextIndex = (activeIndexRef.current + (deltaX < 0 ? 1 : -1) + pillars.length) % pillars.length;
+    handleSelect(nextIndex);
+    scrollMobileCardIntoView(nextIndex);
   };
 
   // GSAP ScrollTrigger:
@@ -89,8 +129,6 @@ export default function WhyList({ onOpenCounselling }) {
     return () => mm.revert();
   }, [pillars.length]);
 
-  const progressPercent = Math.round(((activeIndex + 1) / pillars.length) * 100);
-
   return (
     <section
       id="why-aset"
@@ -101,34 +139,42 @@ export default function WhyList({ onOpenCounselling }) {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         
         {/* Compact Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-4 sm:mb-6 gap-2 sm:gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#DC2626] uppercase mb-1 font-bold">
-              <Sparkles className="w-3 h-3 text-[#D97706]" />
-              <span>{CONTENT.whyAset.badge}</span>
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#111827] font-normal leading-tight">
-              {CONTENT.whyAset.headline}
-            </h2>
-          </div>
-          
-          {/* Synchronized Step Progress Badge */}
-          <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-mono text-stone-600 self-start sm:self-auto">
-            <span className="hidden sm:inline">Synchronized:</span>
-            <span className="px-2.5 py-0.5 bg-gradient-to-r from-red-50 to-amber-50 rounded-full font-bold text-[#DC2626] tracking-wider border border-red-200 text-[10px] sm:text-[11px]">
-              Pillar 0{activeIndex + 1} of 08 · {progressPercent}%
-            </span>
-          </div>
+        <div className="mb-4 sm:mb-6">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#111827] font-semibold leading-tight">
+            Why Hotel Management from <span className="text-aset-gradient">ASET?</span>
+          </h2>
         </div>
 
-        {/* Adjacent Side-by-Side Layout on Mobile, Tablet & Desktop */}
-        <div className="grid grid-cols-12 gap-2.5 sm:gap-4 lg:gap-8 items-stretch my-auto flex-1 lg:max-h-[415px]">
+        {/* Image-first swipe carousel on mobile; side-by-side pinned layout on desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-8 items-stretch lg:my-auto lg:flex-1 lg:max-h-[415px]">
           
           {/* ========================================================= */}
           {/* LEFT: 8 Points List                                       */}
           {/* ========================================================= */}
           <div
-            className="col-span-7 flex flex-col justify-between h-full space-y-1 sm:space-y-1.5 lg:space-y-0 relative"
+            ref={mobileListRef}
+            onScroll={handleMobileListScroll}
+            onPointerDown={(event) => {
+              if (event.pointerType !== 'touch' && window.innerWidth < 1024) {
+                swipeStartRef.current = { x: event.clientX, y: event.clientY };
+              }
+            }}
+            onPointerUp={(event) => {
+              if (event.pointerType !== 'touch') handleSwipeEnd(event.clientX, event.clientY, true);
+            }}
+            onPointerCancel={(event) => {
+              if (event.pointerType !== 'touch') swipeStartRef.current = null;
+            }}
+            onTouchStart={(event) => {
+              const touch = event.touches[0];
+              if (touch) swipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+            }}
+            onTouchEnd={(event) => {
+              const touch = event.changedTouches[0];
+              if (touch) handleSwipeEnd(touch.clientX, touch.clientY, true);
+            }}
+            onTouchCancel={() => { swipeStartRef.current = null; }}
+            className="order-2 lg:order-1 col-span-1 lg:col-span-7 flex gap-2 lg:gap-0 lg:flex-col lg:justify-between lg:h-full lg:space-y-0 relative overflow-x-hidden lg:overflow-visible snap-x snap-mandatory pb-2 lg:pb-0 scrollbar-none touch-pan-y lg:touch-auto select-none lg:select-auto"
             role="listbox"
             aria-label="Why Hotel Management from ASET 8 Pillars"
           >
@@ -149,12 +195,18 @@ export default function WhyList({ onOpenCounselling }) {
                   role="option"
                   aria-selected={isActive}
                   tabIndex={0}
-                  onMouseEnter={() => handleSelect(index, false)}
+                  onMouseEnter={() => {
+                    if (window.matchMedia('(hover: hover)').matches) handleSelect(index, false);
+                  }}
                   onFocus={() => handleSelect(index, false)}
-                  onClick={() => handleSelect(index, true)}
-                  className={`group w-full text-left px-2 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden ${
+                  onClick={() => {
+                    if (performance.now() - lastBoxSwipeRef.current < 300) return;
+                    handleSelect(index, true);
+                    scrollMobileCardIntoView(index);
+                  }}
+                  className={`group w-full shrink-0 lg:shrink text-left px-3 sm:px-3.5 lg:px-4 py-3 lg:py-2 rounded-sm transition-all duration-200 border flex items-center justify-between cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative overflow-hidden snap-center ${
                     isActive
-                      ? `${accent.bg} ${accent.border} shadow-3d-card sm:translate-x-1`
+                      ? `${accent.bg} ${accent.border} shadow-3d-card lg:translate-x-1`
                       : 'bg-white/80 border-stone-200/90 hover:border-stone-400 hover:bg-white'
                   }`}
                 >
@@ -211,10 +263,30 @@ export default function WhyList({ onOpenCounselling }) {
           {/* ========================================================= */}
           {/* RIGHT: Adjacent Photographic 3D Showcase Card             */}
           {/* ========================================================= */}
-          <div className="col-span-5 flex flex-col justify-between">
+          <div className="order-1 lg:order-2 col-span-1 lg:col-span-5 flex flex-col justify-between">
             <div
               ref={card3DRef}
-              className="relative w-full h-full min-h-[260px] sm:min-h-[340px] lg:h-[415px] rounded-lg sm:rounded-xl overflow-hidden border border-stone-300/80 bg-stone-900 shadow-3d-floating preserve-3d transition-shadow duration-300 group flex flex-col justify-end"
+              onPointerDown={(event) => {
+                if (event.pointerType === 'touch' || event.target.closest('button')) return;
+                swipeStartRef.current = { x: event.clientX, y: event.clientY };
+              }}
+              onPointerUp={(event) => {
+                if (event.pointerType !== 'touch') handleSwipeEnd(event.clientX, event.clientY);
+              }}
+              onPointerCancel={(event) => {
+                if (event.pointerType !== 'touch') swipeStartRef.current = null;
+              }}
+              onTouchStart={(event) => {
+                if (event.target.closest('button')) return;
+                const touch = event.touches[0];
+                swipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+              }}
+              onTouchEnd={(event) => {
+                const touch = event.changedTouches[0];
+                if (touch) handleSwipeEnd(touch.clientX, touch.clientY);
+              }}
+              onTouchCancel={() => { swipeStartRef.current = null; }}
+              className="relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[415px] rounded-lg sm:rounded-xl overflow-hidden border border-stone-300/80 bg-stone-900 shadow-3d-floating preserve-3d transition-shadow duration-300 group flex flex-col justify-end touch-pan-y select-none"
             >
               {/* Dynamic 3D Sheen Glare */}
               <div ref={glareRef} className="sheen-overlay absolute -inset-full opacity-0 pointer-events-none z-30" />
@@ -231,6 +303,7 @@ export default function WhyList({ onOpenCounselling }) {
                     <img
                       src={item.image}
                       alt={item.title}
+                      draggable="false"
                       className="w-full h-full object-cover transform scale-100 group-hover:scale-[1.02] transition-transform duration-700 ease-out"
                     />
                   </div>
@@ -243,19 +316,8 @@ export default function WhyList({ onOpenCounselling }) {
                 aria-hidden="true" 
               />
 
-              {/* Top Step Pill Badge + Live Synchronized Progress Line */}
-              <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-30 flex items-center justify-between gap-1">
-                <span className="px-2 py-0.5 bg-black/60 backdrop-blur-md border border-white/20 rounded-full text-[9px] sm:text-[10px] font-mono text-white tracking-widest uppercase">
-                  {currentPillar.number} / 08
-                </span>
-
-                {/* Micro Progress Bar */}
-                <div className="hidden sm:block w-16 md:w-20 h-1 bg-white/20 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#B99A6B] transition-all duration-300 ease-out"
-                    style={{ width: `${progressPercent}%` }}
-                  />
-                </div>
+              <div className="absolute top-4 right-4 z-30 rounded-full border border-white/40 bg-black/35 px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-white pointer-events-none lg:hidden">
+                Swipe to explore · {activeIndex + 1}/{pillars.length}
               </div>
 
               {/* Bottom Caption Overlay */}
@@ -263,10 +325,6 @@ export default function WhyList({ onOpenCounselling }) {
                 ref={captionRef}
                 className="relative z-30 p-2.5 sm:p-4 lg:p-6 flex flex-col items-start gap-1 sm:gap-1.5 text-white"
               >
-                <span className="hidden sm:block text-[9px] font-mono uppercase tracking-[0.25em] text-[#B99A6B] font-semibold">
-                  ASET HOSPITALITY PILLAR {currentPillar.number}
-                </span>
-
                 <h4 className="font-serif text-xs sm:text-base lg:text-xl font-light leading-snug line-clamp-2 sm:line-clamp-none">
                   {currentPillar.title}
                 </h4>
@@ -289,6 +347,50 @@ export default function WhyList({ onOpenCounselling }) {
               </div>
             </div>
           </div>
+
+          <nav className="order-3 lg:hidden flex items-center justify-between px-1" aria-label="Why ASET slide navigation">
+            <button
+              type="button"
+              onClick={() => {
+                const index = (activeIndexRef.current - 1 + pillars.length) % pillars.length;
+                handleSelect(index);
+                scrollMobileCardIntoView(index);
+              }}
+              className="grid h-9 w-9 place-items-center rounded-full border border-stone-300 bg-white text-[#171D19]"
+              aria-label="Previous reason"
+            >
+              <ArrowRight className="h-4 w-4 rotate-180" aria-hidden="true" />
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {pillars.map((item, index) => (
+                <button
+                  key={item.number}
+                  type="button"
+                  onClick={() => {
+                    handleSelect(index);
+                    scrollMobileCardIntoView(index);
+                  }}
+                  className={`h-2 rounded-full transition-all duration-200 ${index === activeIndex ? 'w-6 bg-[#8A4938]' : 'w-2 bg-stone-300'}`}
+                  aria-label={`Show ${item.title}`}
+                  aria-current={index === activeIndex ? 'step' : undefined}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                const index = (activeIndexRef.current + 1) % pillars.length;
+                handleSelect(index);
+                scrollMobileCardIntoView(index);
+              }}
+              className="grid h-9 w-9 place-items-center rounded-full border border-stone-300 bg-white text-[#171D19]"
+              aria-label="Next reason"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </nav>
 
         </div>
 

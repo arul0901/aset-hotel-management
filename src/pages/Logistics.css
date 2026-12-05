@@ -1,0 +1,797 @@
+/* ==========================================================================
+   Logistics.css - School of Logistics & Shipping Stylesheet
+   Mirrors FireSafety.css design system & responsive architecture:
+   - Warm Linen Background: #faf8f5
+   - Primary Brand Red: #dc2626 (hover: #b91c1c, active: #991b1b)
+   - Accent Logistics Orange: #ea580c (accent light: #fb923c)
+   - Dark Foundation: #12080a
+   - Surface White: #ffffff
+   - Border Subtle: rgba(231, 229, 228, 0.9) (stone-200)
+   ========================================================================== */
+
+:root {
+  --lg-bg: #faf8f5;
+  --lg-primary: #dc2626;
+  --lg-primary-hover: #b91c1c;
+  --lg-primary-dark: #991b1b;
+  --lg-accent-orange: #ea580c;
+  --lg-accent-light: #fb923c;
+  --lg-dark: #12080a;
+  --lg-card-bg: #ffffff;
+  --lg-border-stone: rgba(231, 229, 228, 0.9);
+  --lg-text-heading: #1c1917;
+  --lg-text-muted: #57534e;
+  --lg-radius-3xl: 1.5rem;
+  --lg-radius-full: 9999px;
+  --lg-transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Page Container (overflow-x: clip preserves position: sticky) */
+.lg-page {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--lg-bg);
+  color: var(--lg-text-heading);
+  font-family: "Suisse Int'l Book", "Suisse Int'l", "SuisseIntl", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.lg-page .font-serif {
+  font-family: var(--font-serif);
+}
+.lg-page .font-sans {
+  font-family: var(--font-sans);
+}
+.lg-page .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   1. HERO BANNER SECTION
+   ========================================================================== */
+.lg-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--lg-dark);
+  color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+  .lg-hero {
+    min-height: 100svh;
+  }
+}
+
+.lg-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lg-hero-shade-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(12, 10, 9, 0.88), rgba(12, 10, 9, 0.54) 48%, rgba(12, 10, 9, 0.22));
+  pointer-events: none;
+}
+
+.lg-hero-shade-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 10, 9, 0.8), transparent, rgba(12, 10, 9, 0.4));
+  pointer-events: none;
+}
+
+.lg-hero-shade-scrim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, 54rem);
+  background: linear-gradient(to right, rgba(18, 8, 10, 0.92), rgba(18, 8, 10, 0.55), transparent);
+  pointer-events: none;
+}
+
+.lg-hero-inner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6.75rem;
+  padding-bottom: 5.5rem;
+}
+
+.lg-hero-container {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lg-hero-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .lg-hero-inner {
+    padding-top: 7.75rem;
+    padding-bottom: 6.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-hero-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .lg-hero-inner {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.lg-hero-content {
+  width: 100%;
+  max-width: 48rem;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.85));
+}
+
+.lg-hero-title {
+  max-width: 16ch;
+  font-size: 2.65rem;
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .lg-hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-hero-title {
+    font-size: 5.4rem;
+  }
+}
+
+.lg-hero-subtitle {
+  margin-top: 1.5rem;
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (min-width: 640px) {
+  .lg-hero-subtitle {
+    font-size: 1.125rem;
+  }
+}
+
+.lg-hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lg-btn-primary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--lg-radius-full);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background-color: var(--lg-primary);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(69, 10, 10, 0.4);
+  transition: var(--lg-transition-smooth);
+}
+
+.lg-btn-primary:hover {
+  background-color: var(--lg-primary-hover);
+}
+
+.lg-btn-glass {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--lg-radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  transition: var(--lg-transition-smooth);
+}
+
+.lg-btn-glass:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   2. HIGHLIGHTS & NUMBER SECTION
+   ========================================================================== */
+.lg-highlights-wrapper {
+  position: relative;
+  z-index: 20;
+  margin-top: -3rem;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lg-highlights-wrapper {
+    margin-top: -4rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-highlights-wrapper {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.lg-highlights-card {
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--lg-border-stone);
+  box-shadow: 0 20px 25px -5px rgba(28, 25, 23, 0.1), 0 8px 10px -6px rgba(28, 25, 23, 0.1);
+  padding: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 640px) {
+  .lg-highlights-card {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-highlights-card {
+    padding: 2.5rem;
+  }
+}
+
+.lg-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .lg-highlights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.lg-highlight-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .lg-highlight-item {
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(231, 229, 228, 0.8);
+  }
+  .lg-highlight-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.lg-highlight-desc {
+  font-size: 0.75rem;
+  color: var(--lg-text-muted);
+  margin-top: 0.5rem;
+  line-height: 1.625;
+}
+
+/* ==========================================================================
+   3. PRACTICAL LEARNING - 4 VERTICAL CARDS SECTION
+   ========================================================================== */
+.lg-whatwedo-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  background-color: var(--lg-bg);
+}
+
+@media (min-width: 640px) {
+  .lg-whatwedo-section {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+.lg-section-container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .lg-section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-section-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.lg-whatwedo-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .lg-whatwedo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-whatwedo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lg-vertical-card {
+  position: relative;
+  height: 520px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1.35rem 1.75rem 1.35rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--lg-border-stone);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .lg-vertical-card {
+    height: 540px;
+    padding: 1.75rem 1.5rem 1.85rem 1.5rem;
+  }
+}
+
+.lg-vertical-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -4px rgba(0, 0, 0, 0.22);
+  border-color: rgba(220, 38, 38, 0.4);
+}
+
+.lg-vertical-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lg-vertical-card:hover .lg-vertical-card-img {
+  transform: scale(1.05);
+}
+
+.lg-vertical-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 10, 9, 0.2) 0%,
+    rgba(12, 10, 9, 0.05) 32%,
+    rgba(12, 10, 9, 0.65) 58%,
+    rgba(12, 10, 9, 0.94) 84%,
+    #0c0a09 100%
+  );
+  pointer-events: none;
+}
+
+.lg-vertical-badge {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  background-color: var(--lg-primary);
+  color: #ffffff;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+}
+
+.lg-vertical-card-title {
+  font-family: serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .lg-vertical-card-title {
+    font-size: 1.35rem;
+  }
+}
+
+.lg-vertical-card-desc {
+  font-size: 0.8125rem;
+  color: #d6d3d1;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. "WHY CHOOSE ASET" BENTO GRID
+   ========================================================================== */
+.lg-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .lg-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Tablets have enough width for the editorial bento composition, but not the
+   12-column desktop proportions. Keep the tall feature and supporting cards
+   balanced until the full desktop breakpoint. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lg-bento-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1rem;
+  }
+
+  .lg-bento-card-tall {
+    min-height: 460px;
+    padding: 1.5rem;
+  }
+
+  .lg-bento-grid > .lg-col-span-7,
+  .lg-bento-grid > [class*="lg:col-span-7"] {
+    min-width: 0;
+  }
+
+  .lg-bento-card-white,
+  .lg-bento-card-red,
+  .lg-bento-card-orange {
+    min-height: 215px;
+    padding: 1.25rem;
+  }
+}
+
+.lg-bento-card-tall {
+  position: relative;
+  min-height: 420px;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  border: 1px solid var(--lg-border-stone);
+  box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.05);
+}
+
+@media (min-width: 640px) {
+  .lg-bento-card-tall {
+    min-height: 460px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg-bento-card-tall {
+    grid-column: span 5 / span 5;
+    min-height: 500px;
+  }
+}
+
+.lg-bento-card-white {
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--lg-border-stone);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  transition: var(--lg-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .lg-bento-card-white {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.lg-bento-card-white:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.lg-bento-card-red {
+  border-radius: 1.5rem;
+  background-color: var(--lg-primary);
+  color: #ffffff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(69, 10, 10, 0.2);
+  transition: var(--lg-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .lg-bento-card-red {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.lg-bento-card-red:hover {
+  background-color: var(--lg-primary-hover);
+}
+
+.lg-bento-card-orange {
+  border-radius: 1.5rem;
+  background-color: var(--lg-accent-orange);
+  color: #ffffff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 0%;
+  min-height: 215px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(124, 45, 18, 0.15);
+  transition: var(--lg-transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .lg-bento-card-orange {
+    padding: 1.75rem;
+    min-height: 225px;
+  }
+}
+
+.lg-bento-card-orange:hover {
+  background-color: #c2410c;
+}
+
+.lg-bento-stat-num {
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 640px) {
+  .lg-bento-stat-num {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .lg-bento-stat-num {
+    font-size: 4.5rem;
+  }
+}
+
+/* ==========================================================================
+   5. COURSES OFFERED DIRECTORY (TABLE FORMAT)
+   ========================================================================== */
+.lg-table-card {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--lg-border-stone);
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(28, 25, 23, 0.05);
+}
+
+.lg-table-header {
+  background-color: var(--lg-dark);
+  color: #ffffff;
+}
+
+.lg-table-header th {
+  padding: 1rem 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: monospace;
+}
+
+.lg-table-row {
+  transition: all 0.25s ease-in-out;
+  border-bottom: 1px solid var(--lg-border-stone);
+  cursor: pointer;
+}
+
+.lg-table-row:last-child {
+  border-bottom: none;
+}
+
+.lg-table-row:hover {
+  background: linear-gradient(90deg, #dc2626 0%, #c21d27 50%, #b91c1c 100%) !important;
+  box-shadow: 0 4px 18px -2px rgba(220, 38, 38, 0.4);
+}
+
+.lg-table-row:hover td {
+  color: #ffffff !important;
+}
+
+.lg-table-row:hover span,
+.lg-table-row:hover p {
+  color: #ffffff !important;
+}
+
+.lg-table-row:hover .lg-duration-pill {
+  background-color: #ffffff !important;
+  color: #dc2626 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.lg-table-row:hover .lg-duration-pill svg {
+  color: #dc2626 !important;
+  stroke: #dc2626 !important;
+}
+
+.lg-table-row td {
+  padding: 1.125rem 1.75rem;
+  vertical-align: middle;
+  transition: color 0.2s ease-in-out;
+}
+
+.lg-duration-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #fef2f2;
+  color: var(--lg-primary);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   6. CAREER ROLES & RECRUITER LOGOS
+   ========================================================================== */
+.lg-role-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--lg-bg);
+  border: 1px solid rgba(231, 229, 228, 0.85);
+  color: #292524;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.lg-role-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.lg-role-pill:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+  border-color: #ef4444;
+  color: #ffffff !important;
+  transform: scale(1.045) translateY(-3px);
+  box-shadow: 0 14px 28px -4px rgba(220, 38, 38, 0.42), 0 6px 14px -3px rgba(220, 38, 38, 0.25);
+  z-index: 10;
+}
+
+.lg-role-pill:hover::before {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+.lg-role-pill:hover span {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.lg-role-pill:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  transform: scale(1.18) rotate(6deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.lg-role-pill:active {
+  transform: scale(0.98);
+  box-shadow: 0 6px 14px -2px rgba(220, 38, 38, 0.3);
+}
+
+.lg-logo-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(231, 229, 228, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.lg-logo-card:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 10px 20px -3px rgba(220, 38, 38, 0.12);
+}

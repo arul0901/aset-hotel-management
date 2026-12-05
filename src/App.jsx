@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,7 +7,7 @@ import JsonLd from './components/JsonLd';
 import CustomCursor3D from './components/CustomCursor3D';
 import Navbar from './components/Navbar';
 import { submitLead } from './utils/submitLead';
-import Hero from './components/Hero';
+import Hero from './components/hotel-management';
 import BrandMarquee from './components/BrandMarquee';
 import StatsIntro from './components/StatsIntro';
 import WhyList from './components/WhyList';
@@ -15,8 +15,6 @@ import ProgrammeExplorer from './components/ProgrammeExplorer';
 import PinnedFacilities from './components/PinnedFacilities';
 import NoireiRoomsSection from './components/NoireiRoomsSection';
 import AudienceList from './components/AudienceList';
-import GalleryLightbox from './components/GalleryLightbox';
-import LearningExperiences from './components/LearningExperiences';
 import CareerPath from './components/CareerPath';
 import AdmissionsBlock from './components/AdmissionsBlock';
 import FaqAccordion from './components/FaqAccordion';
@@ -24,11 +22,50 @@ import RevealFooter from './components/RevealFooter';
 import MobileCtaBar from './components/MobileCtaBar';
 import CounsellingModal from './components/CounsellingModal';
 
+const Logistics = lazy(() => import('./pages/Logistics'));
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedCourseForModal, setSelectedCourseForModal] = useState('');
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname || '/');
+
+  const isLogisticsPage = currentPath === '/logistics-shipping' || currentPath === '/logistics';
+
+  const navigate = (path) => {
+    const targetPath = path || '/';
+    if (targetPath === currentPath) {
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    window.history.pushState({}, '', targetPath);
+    setCurrentPath(targetPath);
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(window.location.pathname || '/');
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const handleOpenCounselling = (courseName = '') => {
     setSelectedCourseForModal(courseName);
@@ -97,48 +134,62 @@ export default function App() {
       <JsonLd />
 
       {/* Site-wide Navigation Header */}
-      <Navbar onOpenCounselling={handleOpenCounselling} />
+      <Navbar
+        onOpenCounselling={handleOpenCounselling}
+        currentPath={currentPath}
+        onNavigate={navigate}
+      />
 
       {/* Main Page Content Flow */}
       <main>
-        {/* 01. Cinematic Hero with 3D Tilt Card & SEO H1 */}
-        <Hero onOpenCounselling={handleOpenCounselling} onSubmitLead={submitLead} />
+        {isLogisticsPage ? (
+          <div key="logistics-shipping">
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-[#12080a] flex items-center justify-center text-[#F3EFE6] font-mono text-xs uppercase tracking-widest">
+                  Loading School of Logistics &amp; Shipping...
+                </div>
+              }
+            >
+              <Logistics onOpenAdmissions={() => handleOpenCounselling('BBA Shipping & Logistics')} />
+            </Suspense>
+          </div>
+        ) : (
+          <div key="hotel-management">
+            {/* 01. Video hero */}
+            <Hero onOpenCounselling={handleOpenCounselling} />
 
-        {/* 02. Neutral Brand Marquee with Disclaimer Footnote */}
-        <BrandMarquee />
+            {/* 02. Neutral Brand Marquee with Disclaimer Footnote */}
+            <BrandMarquee />
 
-        {/* 03. Stats + Learn It. Live It. Love It. Intro */}
-        <StatsIntro />
+            {/* 03. Stats + Learn It. Live It. Love It. Intro */}
+            <StatsIntro />
 
-        {/* 04. Why ASET: 14 Interactive Items with 3D Showcase */}
-        <WhyList onOpenCounselling={handleOpenCounselling} />
+            {/* 04. Why ASET: 14 Interactive Items with 3D Showcase */}
+            <WhyList onOpenCounselling={handleOpenCounselling} />
 
-        {/* 05. Programmes Explorer (4 Programmes with direct links) */}
-        <ProgrammeExplorer onOpenCounselling={handleOpenCounselling} />
+            {/* 05. Programmes Explorer (4 Programmes with direct links) */}
+            <ProgrammeExplorer onOpenCounselling={handleOpenCounselling} />
 
-        {/* 06. Signature GSAP Practical Learning (3D Facilities Stage) */}
-        <PinnedFacilities />
+            {/* 06. Signature GSAP Practical Learning (3D Facilities Stage) */}
+            <PinnedFacilities />
 
-        {/* 06.5 Noirei Reference: Rooms, Suites & Luxury Villas (Pinned Horizontal Track) */}
-        <NoireiRoomsSection onOpenCounselling={handleOpenCounselling} />
+            {/* 06.5 Noirei Reference: Rooms, Suites & Luxury Villas (Pinned Horizontal Track) */}
+            <NoireiRoomsSection onOpenCounselling={handleOpenCounselling} />
 
-        {/* 07. Who Is This Course For? (8 Statements in 3 Clusters) */}
-        <AudienceList />
+            {/* 07. Who Is This Course For? (8 Statements in 3 Clusters) */}
+            <AudienceList />
 
-        {/* 08. Infrastructure Gallery + Accessible Lightbox */}
-        <GalleryLightbox />
+            {/* 10. Career Journey (Start As, Grow Into, Other Paths) */}
+            <CareerPath onOpenCounselling={handleOpenCounselling} />
 
-        {/* 09. Learning Experiences (Items 07–09 + Site Links) */}
-        {/* <LearningExperiences /> */}
+            {/* 11. Admissions Block (Chennai & Coimbatore Campuses + Counselling Form) */}
+            <AdmissionsBlock preselectedCourse={selectedCourseForModal} onSubmitLead={submitLead} />
 
-        {/* 10. Career Journey (Start As, Grow Into, Other Paths) */}
-        <CareerPath onOpenCounselling={handleOpenCounselling} />
-
-        {/* 11. Admissions Block (Chennai & Coimbatore Campuses + Counselling Form) */}
-        <AdmissionsBlock preselectedCourse={selectedCourseForModal} onSubmitLead={submitLead} />
-
-        {/* 13. FAQ Accordion (11 Verbatim FAQs with Live Search Filter) */}
-        <FaqAccordion />
+            {/* 13. FAQ Accordion (11 Verbatim FAQs with Live Search Filter) */}
+            <FaqAccordion />
+          </div>
+        )}
       </main>
 
       {/* 14. Reveal Footer with QuantumX Credit & Sitemap */}

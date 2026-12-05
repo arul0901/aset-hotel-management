@@ -20,14 +20,15 @@ export const CONTENT = {
         name: "Departments", 
         href: "#",
         subLinks: [
-          { name: "Hotel Management & Culinary Arts", href: "https://www.asetcollege.ac.in/hotel-management" },
+          { name: "Hotel Management & Culinary Arts", href: "/" },
+          { name: "Logistics & Shipping", href: "/logistics-shipping" },
           { name: "Aviation", href: "https://www.asetcollege.ac.in/aviation" },
-          { name: "Logistics & Shipping", href: "https://www.asetcollege.ac.in/logistics-shipping" },
           { name: "Fire & Industrial Safety", href: "https://www.asetcollege.ac.in/fire-safety" },
           { name: "Management Studies", href: "https://www.asetcollege.ac.in/management-studies" },
           { name: "School of Commerce", href: "https://www.asetcollege.ac.in/commerce" }
         ]
       },
+      { name: "Logistics", href: "/logistics-shipping" },
       { name: "Student", href: "https://www.asetcollege.ac.in/student" },
       { name: "Placement", href: "https://www.asetcollege.ac.in/about/placement" },
       { name: "Blogs", href: "https://www.asetcollege.ac.in/blogs" },
@@ -56,7 +57,7 @@ export const CONTENT = {
     body: "Programmes designed to prepare Day One professionals for careers in hotels, resorts, restaurants, airlines, cruise lines and events, with hands-on training, internships and 100% placement support.",
     ctas: {
       applyNow: "#counselling",
-      downloadBrochure: "https://www.asetcollege.ac.in/brochures/aset-2026.pdf",
+      downloadBrochure: "/assets/aset-2026.pdf",
       whatsapp: "https://wa.me/919159499973"
     },
     counsellor: {
@@ -111,50 +112,50 @@ export const CONTENT = {
         number: "01",
         title: "100% placement support and high salary packages",
         detail: "Campus recruitment drives with ₹2.64 – 20 LPA packages across top luxury hotel chains in India and abroad.",
-        image: "/assets/images/indian-palace-hotel.jpg"
+        image: "/assets/hotel-management/hm-1.webp"
       },
       {
         number: "02",
         title: "World-class infrastructure and 7 training labs",
         detail: "Commercial Indian production kitchens, deck bakery suite, royal mock bar, and front office labs.",
-        image: "/assets/images/indian-culinary-spice.jpg"
+        image: "/assets/hotel-management/hm-2.webp"
       },
       {
         number: "03",
         title: "Internships and career opportunities",
         detail: "Compulsory full-time Semester VI industrial training at Taj, Oberoi, ITC Grand Chola & Marriott properties.",
-        image: "/assets/images/indian-palace-suite.jpg"
+        image: "/assets/hotel-management/hm-3.webp"
       },
       {
         number: "04",
         title: "Industry-aligned, future-ready education",
         detail: "Hands-on regional Indian & Continental gastronomy, fine dining banquet service, and modern hospitality administration.",
-        image: "/assets/images/indian-thali-dining.jpg"
+        image: "/assets/hotel-management/hm-4.webp"
       },
       {
         number: "05",
         title: "Strong industry collaborations",
         detail: "Recruitment partnerships with Taj, Oberoi, ITC Hotels, Hyatt Regency, Marriott India, and global cruise liners.",
-        image: "/assets/images/indian-banquet-hall.jpg"
+        image: "/assets/hotel-management/hm-5.webp"
       },
       {
         number: "06",
         title: "Dual Course Option*",
         hasAsterisk: true,
         detail: "Opportunity to complete a dual university qualification simultaneously.",
-        image: "/assets/images/prog-bsc.jpg"
+        image: "/assets/hotel-management/hm-6.webp"
       },
       {
         number: "07",
         title: "Industry-preferred value-added certifications",
         detail: "Specialized credentials in FSSAI food hygiene, mixology, and Opera PMS hotel software.",
-        image: "/assets/images/indian-tandoor-chef.jpg"
+        image: "/assets/hotel-management/hm-7.webp"
       },
       {
         number: "08",
         title: "Language proficiency, grooming & outbound kits",
         detail: "English & French communication, executive personality grooming kits, and traditional Atithi Devo Bhava hospitality training.",
-        image: "/assets/images/lab-grooming.jpg"
+        image: "/assets/hotel-management/hm-8.webp"
       }
     ],
     items: [
@@ -219,7 +220,7 @@ export const CONTENT = {
       },
       {
         number: "04",
-        title: "Professional Dip. in Aviation & Hospitality Mgt (Autonomous course)",
+        title: "Professional Diploma in Aviation & Hospitality Management",
         duration: "6 Months",
         eligibility: "10th Std. Pass",
         url: "https://www.asetcollege.ac.in/hotel-management/professional-diploma-aviation-hospitality",
@@ -241,38 +242,32 @@ export const CONTENT = {
       {
         id: "01",
         name: "Modern Food Production Kitchen",
-        desc: "Mastering Chettinad, Mughlai, Tandoor, and Continental culinary arts across commercial-grade workstations. Chef Mode: ON.",
-        imageKey: "lab-culinary"
+        desc: "Mastering Chettinad, Mughlai, Tandoor, and Continental culinary arts across commercial-grade workstations. Chef Mode: ON."
       },
       {
         id: "02",
         name: "Bakery & Confectionery Lab",
-        desc: "Traditional Indian mithai craft, artisan breads, and French patisserie training with commercial deck ovens.",
-        imageKey: "lab-bakery"
+        desc: "Traditional Indian mithai craft, artisan breads, and French patisserie training with commercial deck ovens."
       },
       {
         id: "03",
         name: "Training Restaurant & Bar",
-        desc: "Royal Indian silver thali dining, Gueridon tableside flambé service, and non-alcoholic mock bar mixology.",
-        imageKey: "lab-restaurant"
+        desc: "Royal Indian silver thali dining, Gueridon tableside flambé service, and non-alcoholic mock bar mixology."
       },
       {
         id: "04",
         name: "Front Office Lab",
-        desc: "Traditional Indian Atithi Devo Bhava guest reception, Opera PMS software, reservations, and 5-star concierge.",
-        imageKey: "lab-frontoffice"
+        desc: "Traditional Indian Atithi Devo Bhava guest reception, Opera PMS software, reservations, and 5-star concierge."
       },
       {
         id: "05",
         name: "Housekeeping Lab & Training Guest Room",
-        desc: "Five-star luxury suite styling, room management, and hygiene matching standards of Taj, Oberoi, and ITC Grand Chola.",
-        imageKey: "lab-housekeeping"
+        desc: "Five-star luxury suite styling, room management, and hygiene matching standards of Taj, Oberoi, and ITC Grand Chola."
       },
       {
         id: "06",
         name: "Hospitality Technology & Food Safety",
-        desc: "FSSAI food hygiene protocols, hotel ERP systems, computerized billing, and digital restaurant POS management.",
-        imageKey: "lab-technology"
+        desc: "FSSAI food hygiene protocols, hotel ERP systems, computerized billing, and digital restaurant POS management."
       }
     ],
     // Learning experiences (7-9)

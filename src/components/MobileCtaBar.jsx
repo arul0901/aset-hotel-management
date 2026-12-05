@@ -4,7 +4,7 @@ import { CONTENT } from '../data/hotelManagement.content';
 
 export default function MobileCtaBar({ onOpenCounselling }) {
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-md border-t border-stone-200 px-3 py-2.5 shadow-lg flex items-center justify-between gap-2">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur-md border-t border-stone-200 px-3 py-2.5 shadow-lg flex items-center justify-between gap-2">
       {/* Call Button */}
       <a
         href={`tel:+91${CONTENT.siteNav.phones.chennai}`}

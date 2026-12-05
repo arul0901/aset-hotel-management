@@ -38,7 +38,7 @@ export default function CareerPath({ onOpenCounselling }) {
   // Preload chapter photography so horizontal entry has zero decode lag
   useEffect(() => {
     const imgs = [
-      '/assets/images/gallery-service-1.jpg',
+      '/assets/hotel-management/hm-25.webp',
       '/assets/images/career-manager.jpg',
       '/assets/images/indian-royal-dining.jpg',
     ];
@@ -112,7 +112,7 @@ export default function CareerPath({ onOpenCounselling }) {
             force3D: true,
             scrollTrigger: {
               trigger: pinWrapper,
-              start: 'top top',
+              start: 'top 78px',
               end: () => `+=${getTravel()}`,
               pin: true,
               pinSpacing: true,
@@ -381,35 +381,28 @@ export default function CareerPath({ onOpenCounselling }) {
   return (
     <section
       id="careers"
-      ref={sectionRef}
+      ref={(node) => {
+        sectionRef.current = node;
+        pinWrapperRef.current = node;
+      }}
       aria-label="Career Pathways"
-      className="bg-[#F7F4EE] text-[#171714] border-t border-[#E5DCD0] relative"
+      className="cp-careers-section bg-[#F7F4EE] text-[#171714] border-t border-[#E5DCD0] relative lg:h-[calc(100svh-78px)] lg:overflow-hidden"
     >
       {/* =========================================================
           SECTION INTRODUCTION
       ========================================================= */}
       <div
         ref={introRef}
-        className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pt-12 pb-3 sm:pt-16 sm:pb-4"
+        className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-10 pt-5 pb-1 sm:pt-6 sm:pb-2"
       >
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <span className="cp-intro-eyebrow text-[10px] sm:text-[11px] font-mono tracking-[0.3em] text-[#947653] uppercase font-medium">
-            CAREER PATHWAYS
-          </span>
-          <span className="cp-intro-eyebrow hidden sm:inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.22em] text-[#947653] uppercase">
-            <span>Chapters 01 — 03</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C5A572]" aria-hidden="true" />
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-8 items-end">
           <div className="lg:col-span-7">
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.06] tracking-[-0.015em] text-[#171714]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#171714]">
               <span className="block overflow-hidden pb-1 -mb-1">
                 <span className="cp-intro-line block">Your Journey.</span>
               </span>
               <span className="block overflow-hidden pb-1 -mb-1">
-                <span className="cp-intro-line block italic text-[#947653]">
+                <span className="cp-intro-line block text-aset-gradient">
                   Beyond the Classroom.
                 </span>
               </span>
@@ -426,7 +419,7 @@ export default function CareerPath({ onOpenCounselling }) {
         </div>
 
         {/* Minimal Decorative Line + Directional Cue */}
-        <div className="hidden lg:flex mt-5 sm:mt-7 items-center gap-4">
+        <div className="hidden lg:flex mt-1.5 items-center gap-4">
           <div className="cp-intro-rule h-px flex-1 bg-[#171714]/15 origin-left" />
           <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#947653] shrink-0">
             Scroll to explore
@@ -469,8 +462,7 @@ export default function CareerPath({ onOpenCounselling }) {
           PINNED HORIZONTAL TRACK (Desktop) / TABBED STAGE (Mobile)
       ========================================================= */}
       <div
-        ref={pinWrapperRef}
-        className="relative w-full lg:h-screen overflow-hidden"
+        className="relative w-full lg:h-[calc(100svh-190px)] overflow-hidden"
       >
         <div
           ref={trackRef}
@@ -481,41 +473,31 @@ export default function CareerPath({ onOpenCounselling }) {
           ------------------------------------------------------- */}
           <article
             aria-label="Chapter 01: The Beginning"
-            className={`cp-chapter-1 relative w-full lg:min-w-full lg:h-full shrink-0 bg-[#F7F4EE] text-[#171714] items-center lg:items-start py-6 sm:py-10 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden ${
+            className={`cp-chapter-1 relative w-full lg:min-w-full lg:h-full min-h-[390px] sm:min-h-[410px] shrink-0 bg-[#F7F4EE] text-[#171714] flex-col justify-center py-4 sm:py-5 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden ${
               mobileChapter === 0 ? 'flex' : 'hidden lg:flex'
             }`}
           >
             {/* Oversized Decorative Stage Number */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none font-serif text-[7rem] sm:text-[11rem] lg:text-[18rem] leading-none text-[#171714]/[0.04] absolute top-2 right-4 lg:top-20 lg:left-8 lg:right-auto z-0"
+              className="pointer-events-none select-none font-serif text-[4.5rem] sm:text-[7rem] lg:text-[9rem] leading-none text-[#171714]/[0.04] absolute top-2 right-4 lg:top-2 lg:left-8 lg:right-auto z-0"
             >
               01
             </span>
 
-            <div className="max-w-[1280px] w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center lg:pt-[80px] lg:pb-[64px]">
+            <div className="max-w-[1280px] w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center lg:pb-9">
               {/* Left 45% (5 cols): Heading, Description & Entry Roles */}
-              <div className="lg:col-span-5 flex flex-col justify-center space-y-3 xl:space-y-4">
-                <div className="cp-v-reveal flex items-center gap-3">
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#947653] font-medium">
-                    01 / 03
-                  </span>
-                  <span className="h-px w-6 sm:w-8 bg-[#C5A572]" aria-hidden="true" />
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.26em] text-[#947653] uppercase">
-                    DAY ONE LAUNCH
-                  </span>
-                </div>
-
+              <div className="lg:col-span-5 flex flex-col justify-center space-y-2 xl:space-y-2.5">
                 <div>
-                  <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.06] text-[#171714] font-normal">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.5rem] leading-[1.06] text-[#171714] font-semibold">
                     <span className="block overflow-hidden pb-1 -mb-1">
                       <span className="cp-ch1-mask block">The</span>
                     </span>
                     <span className="block overflow-hidden pb-1 -mb-1">
-                      <span className="cp-ch1-mask block italic text-[#947653]">Beginning.</span>
+                      <span className="cp-ch1-mask block text-aset-gradient">Beginning.</span>
                     </span>
                   </h3>
-                  <p className="cp-v-reveal mt-2 font-serif text-base sm:text-lg text-[#171714]/85 italic">
+                  <p className="cp-v-reveal mt-1 font-serif text-sm sm:text-base text-[#171714]/85 italic">
                     Every extraordinary hospitality career begins with a first opportunity.
                   </p>
                   <p className="cp-v-reveal mt-1 text-xs text-[#171714]/70 font-sans leading-relaxed max-w-md">
@@ -556,9 +538,9 @@ export default function CareerPath({ onOpenCounselling }) {
                   aria-hidden="true"
                   className="hidden lg:block absolute -left-6 top-1/2 w-10 h-px bg-[#C5A572] z-20"
                 />
-                <div className="cp-ch1-photo-wrap cp-v-reveal relative aspect-[21/9] sm:aspect-[16/9] lg:aspect-[16/11] lg:max-h-[min(56vh,470px)] w-full overflow-hidden bg-[#E5DCD0]">
+                <div className="cp-ch1-photo-wrap cp-v-reveal relative h-[150px] sm:h-[180px] lg:h-[310px] xl:h-[325px] w-full overflow-hidden bg-[#E5DCD0]">
                   <img
-                    src="/assets/images/gallery-service-1.jpg"
+                    src="/assets/hotel-management/hm-25.webp"
                     alt="Young hospitality professionals preparing fine dining service in a luxury hotel environment"
                     loading="eager"
                     fetchPriority="high"
@@ -585,14 +567,14 @@ export default function CareerPath({ onOpenCounselling }) {
           ------------------------------------------------------- */}
           <article
             aria-label="Chapter 02: The Rise"
-            className={`cp-chapter-2 relative w-full lg:min-w-full lg:h-full shrink-0 bg-[#E5DCD0] text-[#171714] items-center lg:items-start py-6 sm:py-10 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden border-t lg:border-t-0 lg:border-l border-[#171714]/10 ${
+            className={`cp-chapter-2 relative w-full lg:min-w-full lg:h-full min-h-[390px] sm:min-h-[410px] shrink-0 bg-[#E5DCD0] text-[#171714] flex-col justify-center py-4 sm:py-5 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden border-t lg:border-t-0 lg:border-l border-[#171714]/10 ${
               mobileChapter === 1 ? 'flex' : 'hidden lg:flex'
             }`}
           >
             {/* Oversized Decorative Stage Number */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none font-serif text-[7rem] sm:text-[11rem] lg:text-[18rem] leading-none text-[#171714]/[0.05] absolute top-2 right-4 lg:top-20 lg:right-10 z-0"
+              className="pointer-events-none select-none font-serif text-[4.5rem] sm:text-[7rem] lg:text-[9rem] leading-none text-[#171714]/[0.05] absolute top-2 right-4 lg:top-2 lg:right-10 z-0"
             >
               02
             </span>
@@ -600,15 +582,15 @@ export default function CareerPath({ onOpenCounselling }) {
             {/* Subtle Architectural Line Graphic */}
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute top-20 bottom-20 left-1/2 w-px bg-[#171714]/10 pointer-events-none"
+              className="hidden lg:block absolute top-6 bottom-11 left-1/2 w-px bg-[#171714]/10 pointer-events-none"
             />
 
-            <div className="max-w-[1280px] w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center lg:pt-[80px] lg:pb-[64px]">
+            <div className="max-w-[1280px] w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center lg:pb-9">
               {/* Left 50% (6 cols): Cinematic Leadership Photograph */}
               <div className="lg:col-span-6 order-2 lg:order-1 relative">
-                <div className="cp-v-reveal relative aspect-[21/9] sm:aspect-[16/9] lg:aspect-[5/4] lg:max-h-[min(56vh,470px)] w-full overflow-hidden bg-[#171714]/10">
+                <div className="cp-v-reveal relative h-[150px] sm:h-[180px] lg:h-[310px] xl:h-[325px] w-full overflow-hidden bg-[#171714]/10">
                   <img
-                    src="/assets/images/career-manager.jpg"
+                    src="/assets/hotel-management/hm-26.webp"
                     alt="Hospitality general manager overseeing luxury hotel lobby operations"
                     loading="lazy"
                     decoding="async"
@@ -628,29 +610,19 @@ export default function CareerPath({ onOpenCounselling }) {
               </div>
 
               {/* Right 50% (6 cols): Editorial Heading & Ascending Leadership List */}
-              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center space-y-3 xl:space-y-4">
-                <div className="cp-v-reveal flex items-center gap-3">
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-[#947653] font-medium">
-                    02 / 03
-                  </span>
-                  <span className="h-px w-6 sm:w-8 bg-[#947653]" aria-hidden="true" />
-                  <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.26em] text-[#947653] uppercase">
-                    INDUSTRY LEADERSHIP
-                  </span>
-                </div>
-
+              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center space-y-1.5 xl:space-y-2">
                 <div>
-                  <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.25rem] leading-[1.06] text-[#171714] font-normal">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.5rem] leading-[1.06] text-[#171714] font-semibold">
                     <span className="block overflow-hidden pb-1 -mb-1">
                       <span className="cp-ch2-mask block">From Talent</span>
                     </span>
                     <span className="block overflow-hidden pb-1 -mb-1">
-                      <span className="cp-ch2-mask block italic text-[#947653]">
+                      <span className="cp-ch2-mask block text-aset-gradient">
                         to Leadership.
                       </span>
                     </span>
                   </h3>
-                  <p className="cp-v-reveal mt-2 font-serif text-base sm:text-lg text-[#171714]/85 italic">
+                  <p className="cp-v-reveal mt-1 font-serif text-sm sm:text-base text-[#171714]/85 italic">
                     Experience transforms ambition into expertise, and expertise into leadership.
                   </p>
                   <p className="cp-v-reveal mt-1 text-xs text-[#171714]/75 font-sans leading-relaxed max-w-md">
@@ -675,12 +647,11 @@ export default function CareerPath({ onOpenCounselling }) {
                     aria-hidden="true"
                     className="cp-ch2-ascend-line absolute left-0 top-2.5 bottom-2.5 w-px bg-gradient-to-t from-[#947653]/30 via-[#C5A572] to-[#171714] origin-bottom"
                   />
-                  <ul className="space-y-0.5">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-0.5">
                     {growInto.map((role, idx) => (
                       <li
                         key={role}
                         className="cp-ch2-role cp-v-reveal flex items-baseline justify-between py-1 border-b border-[#171714]/10 text-xs sm:text-[13px] font-sans text-[#171714]"
-                        style={{ paddingLeft: isHorizontal ? `${idx * 4}px` : 0 }}
                       >
                         <span
                           className={
@@ -707,14 +678,14 @@ export default function CareerPath({ onOpenCounselling }) {
           ------------------------------------------------------- */}
           <article
             aria-label="Chapter 03: Beyond Boundaries"
-            className={`cp-chapter-3 relative w-full lg:min-w-full lg:h-full shrink-0 bg-[#171714] text-[#F7F4EE] items-center lg:items-start py-8 sm:py-12 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden ${
+            className={`cp-chapter-3 relative w-full lg:min-w-full lg:h-full min-h-[390px] sm:min-h-[410px] shrink-0 bg-[#171714] text-[#F7F4EE] flex-col justify-center py-4 sm:py-5 lg:py-0 px-4 sm:px-8 lg:px-10 overflow-hidden ${
               mobileChapter === 2 ? 'flex' : 'hidden lg:flex'
             }`}
           >
             {/* Full-Width Cinematic Photograph with Controlled Dual-Gradient Scrim */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
-                src="/assets/images/indian-royal-dining.jpg"
+                src="/assets/hotel-management/hm-27.webp"
                 alt="Independent contemporary hospitality and fine dining room"
                 loading="lazy"
                 decoding="async"
@@ -733,31 +704,21 @@ export default function CareerPath({ onOpenCounselling }) {
             {/* Oversized Decorative Stage Number */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none font-serif text-[7rem] sm:text-[11rem] lg:text-[18rem] leading-none text-[#F7F4EE]/[0.05] absolute top-2 right-4 lg:top-20 lg:right-10 z-10"
+              className="pointer-events-none select-none font-serif text-[4.5rem] sm:text-[7rem] lg:text-[9rem] leading-none text-[#F7F4EE]/[0.05] absolute top-2 right-4 lg:top-2 lg:right-10 z-10"
             >
               03
             </span>
 
-            <div className="max-w-[1280px] w-full mx-auto relative z-20 lg:pt-[84px] lg:pb-[64px]">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            <div className="max-w-[1280px] w-full mx-auto relative z-20 lg:pb-9">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
                 {/* Left Column: Main Heading & Narrative */}
-                <div className="lg:col-span-6 space-y-3.5">
-                  <div className="cp-v-reveal flex items-center gap-3">
-                    <span className="text-[11px] font-mono tracking-[0.25em] text-[#C5A572] font-medium">
-                      03 / 03
-                    </span>
-                    <span className="h-px w-8 bg-[#C5A572]" aria-hidden="true" />
-                    <span className="text-[11px] font-mono tracking-[0.28em] text-[#C5A572] uppercase">
-                      BEYOND HOTELS
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-3xl sm:text-4xl lg:text-[3.5rem] leading-[1.06] text-[#F7F4EE] font-normal">
+                <div className="lg:col-span-6 space-y-2.5">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.5rem] leading-[1.06] text-[#F7F4EE] font-semibold">
                     <span className="block overflow-hidden pb-1 -mb-1">
                       <span className="cp-ch3-mask block">The World</span>
                     </span>
                     <span className="block overflow-hidden pb-1 -mb-1">
-                      <span className="cp-ch3-mask block italic text-[#C5A572]">
+                      <span className="cp-ch3-mask block text-aset-gradient">
                         Is Your Next Step.
                       </span>
                     </span>
@@ -840,7 +801,7 @@ export default function CareerPath({ onOpenCounselling }) {
         {isHorizontal && (
           <nav
             aria-label="Career chapters navigation"
-            className={`hidden lg:flex items-center justify-between gap-8 absolute bottom-5 left-10 right-10 max-w-[1280px] mx-auto z-30 pt-3.5 border-t transition-colors duration-300 ${
+            className={`hidden lg:flex items-center justify-between gap-8 absolute bottom-2.5 left-10 right-10 max-w-[1280px] mx-auto z-30 pt-2 border-t transition-colors duration-300 ${
               isDarkNav
                 ? 'border-[#F7F4EE]/20 text-[#F7F4EE]'
                 : 'border-[#171714]/15 text-[#171714]'
